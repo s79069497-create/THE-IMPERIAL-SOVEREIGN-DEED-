@@ -1,0 +1,14 @@
+{
+  "name": "the-imperial-sovereign-deed",
+  "version": "1.2.0",
+  "description": "Imperial Sovereign Architecture",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static HTML project - no build required'",
+    "lint": "echo 'No linter configured'"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
