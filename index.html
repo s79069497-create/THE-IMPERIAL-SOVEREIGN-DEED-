@@ -1,0 +1,3134 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color:#0a1128;color-scheme:dark" class="bg-[#0a1128] text-slate-100 overflow-x-hidden selection:bg-rose-700 selection:text-white">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0a1128" />
+    <title>IMPERIAL SOVEREIGN ARCHITECTURE v1.2.0 (PRODUCTION MAINNET)</title>
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https: ar:; media-src 'self' blob: https: ar:; connect-src 'self' https://mainnet.base.org https://base-mainnet.g.alchemy.com https://base.llamarpc.com https://mainnet.irys.xyz https://arweave.net wss:;">
+
+    <style>
+        html, body { background-color: #0a1128 !important; }
+        body { visibility: hidden; }
+        body.app-ready { visibility: visible; }
+    </style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://unpkg.com/@irys/sdk/build/bundles/web.umd.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght=700;900&family=JetBrains+Mono:wght=400;700;800&display=swap');
+
+        :root {
+            --void: #0a1128;
+            --blue-core: #2563eb;
+            --blue-light: #60a5fa;
+            --royal: #a855f7;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #0a1128;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.1) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+
+        .chiaroscuro-bg {
+            background: linear-gradient(145deg, rgba(10, 17, 40, 0.95) 0%, rgba(5, 8, 22, 0.98) 100%);
+            border: 1px solid rgba(136, 19, 55, 0.25);
+            backdrop-filter: blur(12px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02), 0 25px 60px rgba(0, 0, 0, 0.85);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #fef08a 0%, #d97706 50%, #78350f 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .crimson-text { color: #fda4af; text-shadow: 0 0 15px rgba(136, 19, 55, 0.6); }
+        .red-vivid { color: #ef4444; text-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+        .gold-vivid { color: #fbbf24; text-shadow: 0 0 25px rgba(251, 191, 36, 0.85), 0 0 10px rgba(251, 191, 36, 0.4); }
+
+        .btn-gold-master {
+            background: linear-gradient(90deg, #78350f 0%, #d97706 50%, #78350f 100%);
+            color: #000000; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.08em;
+            box-shadow: 0 0 20px rgba(217, 119, 6, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #fef08a;
+        }
+        .btn-gold-master:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 0 30px rgba(217, 119, 6, 0.45);
+            cursor: pointer;
+        }
+        .btn-gold-master:disabled { filter: grayscale(100%); opacity: 0.4; cursor: not-allowed; }
+
+        .btn-rebirth-bright {
+            background: linear-gradient(90deg, #fde047 0%, #fbbf24 50%, #fde047 100%);
+            color: #000; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.1em;
+            box-shadow: 0 0 35px rgba(253, 224, 71, 0.4);
+            transition: all 0.3s ease;
+            border: 2px solid #fffbeb;
+        }
+        .btn-rebirth-bright:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 0 45px rgba(253, 224, 71, 0.7);
+            cursor: pointer;
+        }
+
+        .btn-remint-bright {
+            background: linear-gradient(90deg, #f43f5e 0%, #9f1239 50%, #f43f5e 100%);
+            color: #fff; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.1em;
+            box-shadow: 0 0 35px rgba(244, 63, 94, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid #ffe4e6;
+        }
+        .btn-remint-bright:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 0 45px rgba(244, 63, 94, 0.6);
+            cursor: pointer;
+        }
+
+        .scroll-dark::-webkit-scrollbar { width: 6px; height: 6px; }
+        .scroll-dark::-webkit-scrollbar-track { background: #020203; }
+        .scroll-dark::-webkit-scrollbar-thumb { background: #4c0519; border-radius: 3px; }
+        .scroll-dark::-webkit-scrollbar-thumb:hover { background: #881337; }
+
+        .deed-card-container {
+            perspective: 1200px;
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 9 / 16;
+        }
+        .deed-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .deed-card-inner.flipped { transform: rotateY(180deg); }
+        
+        .deed-card-front, .deed-card-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 0.75rem; overflow: hidden;
+        }
+        .deed-card-back { transform: rotateY(180deg); }
+
+        .preview-slot {
+            background: linear-gradient(180deg, rgba(20, 10, 15, 0.8) 0%, rgba(2, 2, 4, 0.95) 100%);
+            border: 1px solid rgba(136, 19, 55, 0.4);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .preview-slot:hover, .preview-slot.active {
+            border-color: rgba(217, 119, 6, 0.8);
+            box-shadow: 0 0 30px rgba(217, 119, 6, 0.25);
+        }
+
+        .scanline-bar {
+            position: relative; overflow: hidden;
+            border: 1px solid #1e3a8a; border-radius: 1rem;
+            background-color: #020617;
+        }
+        .scanline-bar::before {
+            content: ''; position: absolute; top: -10%; left: 0;
+            width: 100%; height: 3px; background: #38bdf8;
+            box-shadow: 0 0 25px 8px rgba(56, 189, 248, 0.85);
+            animation: scanline 3.5s linear infinite;
+        }
+        @keyframes scanline {
+            0% { top: -10%; opacity: 0; }
+            10% { opacity: 1; } 90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        
+        .matrix-node { transition: all 0.2s ease; }
+        .matrix-node:hover { transform: scale(1.08); z-index: 20; }
+        .rank-prime { border: 1px solid #eab308 !important; background: rgba(113, 63, 18, 0.3) !important; box-shadow: 0 0 10px rgba(234, 179, 8, 0.2); }
+        .rank-gold { border: 1px solid #eab308 !important; }
+        .rank-silver { border: 1px solid #94a3b8 !important; }
+        .rank-red { border: 1px solid #dc2626 !important; }
+        .rank-imperial { border: 2px dashed #f59e0b !important; background: rgba(245, 158, 11, 0.1) !important; }
+        
+        .node-active { background: rgba(234,179,8,0.15) !important; border-color: #f59e0b !important; }
+        .node-council { background: rgba(168,85,247,0.15) !important; border-color: #a855f7 !important; }
+
+        .tab-btn.active { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.6); color: #fbbf24; }
+        .tab-btn:hover:not(.active) { border-color: rgba(245,158,11,0.35); color: #fcd34d; }
+        .tab-btn:active { transform: translateY(1px); }
+
+        :focus { outline: none; }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid #fbbf24;
+            outline-offset: 2px;
+            border-radius: 0.4rem;
+        }
+
+        .btn-gold-master:active:not(:disabled),
+        .btn-rebirth-bright:active,
+        .btn-remint-bright:active {
+            transform: translateY(1px) scale(0.99);
+            filter: brightness(0.95);
+        }
+        .btn-gold-master:focus-visible,
+        .btn-rebirth-bright:focus-visible,
+        .btn-remint-bright:focus-visible {
+            outline: 2px solid #fde68a;
+            outline-offset: 3px;
+        }
+
+        .preview-slot:active { transform: scale(0.99); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="p-4 md:p-6 min-h-screen relative">
+
+    <div id="fundConfirmModal" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[99] hidden items-center justify-center p-4">
+        <div class="chiaroscuro-bg p-6 rounded-2xl border border-amber-600/50 max-w-md w-full text-center">
+            <h3 class="text-sm font-black font-cinzel text-amber-500 mb-2 uppercase tracking-widest">⛽ BRIDGE CAPITAL DEPLETION</h3>
+            <p class="text-[11px] font-mono text-slate-300 leading-relaxed mb-4">
+                The network telemetry detects insufficient balance on the Arweave Permanent Settlement Bridge for this immutable archival sequence. System requires additional gas allocation of: <span id="fundAmountDisplay" class="text-amber-400 font-bold">0.0000</span> ETH (15% buffer included)
+            </p>
+            <div class="flex gap-2">
+                <button onclick="window.resolveFundConfirm(false)" class="w-1/2 bg-stone-950 text-stone-400 font-mono text-[10px] py-2 rounded uppercase border border-stone-800 cursor-pointer">CANCEL</button>
+                <button onclick="window.resolveFundConfirm(true)" class="w-1/2 btn-gold-master text-[10px] py-2 rounded">FUND BRIDGE BALANCES</button>
+            </div>
+        </div>
+    </div>
+
+        <div id="identityAuthModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[80] hidden items-center justify-center p-4">
+        <div class="chiaroscuro-bg p-6 rounded-2xl border border-rose-900/50 max-w-2xl w-full max-h-[90vh] flex flex-col">
+            <h3 class="text-sm font-black font-cinzel text-rose-400 mb-2 uppercase tracking-widest flex-shrink-0">🔒 IDENTITY PASSPORT & SYSTEM GUIDE</h3>
+            
+            <p class="text-[10px] font-mono text-slate-400 leading-relaxed mb-3 flex-shrink-0">
+                The Forensic Laboratory is strictly Token-Gated. Please review the Sovereign Dashboard operational guide before executing the scan.
+            </p>
+
+            <div class="bg-black/80 border border-stone-800 rounded-xl p-4 mb-4 overflow-y-auto scroll-dark text-[10px] font-mono text-slate-300 space-y-5 flex-grow shadow-[inset_0_0_20px_rgba(0,0,0,0.9)] h-72">
+                
+                <div>
+                    <h4 class="text-amber-500 font-black uppercase mb-1.5 border-b border-stone-800 pb-1">Phase 1: Sovereign Awakening</h4>
+                    <ul class="space-y-1.5 list-none pl-1">
+                        <li><span class="text-rose-400 font-bold">Action:</span> Connect Web3 wallet and mint the Deed NFT on the Base network.</li>
+                        <li><span class="text-rose-400 font-bold">Fact:</span> Automatically deploys a Token Bound Account (TBA - ERC-6551) via Lazy Initialization. The dev team is permanently stripped of control with No Backdoors.</li>
+                        <li><span class="text-rose-400 font-bold">Outcome:</span> Absolute ownership and operational control over metadata and media transfer strictly to the holder.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-amber-500 font-black uppercase mb-1.5 border-b border-stone-800 pb-1">Phase 2: Deed Ascension</h4>
+                    <ul class="space-y-1.5 list-none pl-1">
+                        <li><span class="text-rose-400 font-bold">9:16 Video Preview Slots:</span> Designed strictly for viewing Nova sample templates. No data fields.</li>
+                        <li><span class="text-rose-400 font-bold">Premium 4K Production:</span> Select a template version → Contact the Architect via social links → Submit 5 source images. The Architect custom-engineers a 4K Branding Video and 5 profiles with personalized cryptographic DNA engraved at <span class="text-red-400 font-bold bg-red-950/40 px-1 rounded">3% Opacity</span> for forensic proof.</li>
+                        <li><span class="text-rose-400 font-bold">Nova Input Fields:</span> Enter 3 fields: Token ID, Identity DNA, and Hidden Property (Chrono-Map) with links uploaded via Irys SDK Arweave.</li>
+                        <li class="mt-2 text-[9px] text-red-400 border border-red-900/50 bg-red-950/20 p-2 rounded uppercase font-bold">
+                            CRITICAL WARNING: identityDNA and hiddenProperty are permanently Immutable (cannot be changed). Media URIs (front, back, video) can be updated for free (gas only) post-Nova.
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-amber-500 font-black uppercase mb-1.5 border-b border-stone-800 pb-1">Phase 3: Forensic DNA Lab</h4>
+                    <ul class="space-y-1.5 list-none pl-1">
+                        <li><span class="text-rose-400 font-bold">Action:</span> Access via the hidden trigger under the "Uncompromised Integrity Protocol" section.</li>
+                        <li><span class="text-rose-400 font-bold">Fact:</span> On-chain verification restricts access exclusively to the verified Deed holder.</li>
+                        <li><span class="text-rose-400 font-bold">Outcome:</span> Instantly cross-checks personal DNA footprints to deliver court-admissible evidence in identity theft and deepfake litigation within 1 week.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-amber-500 font-black uppercase mb-1.5 border-b border-stone-800 pb-1">Phase 4: Governance Panel</h4>
+                    <ul class="space-y-1.5 list-none pl-1">
+                        <li><span class="text-rose-400 font-bold">Council Panel:</span> Dashboard UI displays ONLY the "Digital live vote tally" tracking towards the 199/333 Absolute Quorum. Opening a vote (Create Proposal) must be executed by a Council Member via BaseScan directly. (Deeds #1-10 have Council rights + dividends; #50 and #100 have Council rights but zero dividends).</li>
+                        <li><span class="text-rose-400 font-bold">Secondary Royalties:</span> Automated 7-unit mathematical split: Imperial Reserve (Treasury) 3/7 (~42.8%) / Architect 2/7 (~28.5%) / Council Fund 2/7 (~28.5%).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-amber-500 font-black uppercase mb-1.5 border-b border-stone-800 pb-1">Phase 5: Treasury Liquidation</h4>
+                    <ul class="space-y-1.5 list-none pl-1">
+                        <li><span class="text-rose-400 font-bold">Sovereign Support (85% Remedy):</span> During a catastrophic market collapse (Black Swan), holders can trigger the "Sovereign Support" command to burn the NFT. The contract programmatically liquidates and transfers 85% of the average reserve pool directly back to the holder's wallet (15% retained for stability: 12% Reserve / 3% Council).</li>
+                        <li><span class="text-rose-400 font-bold">The Re-Mint Loop:</span> Burned tokens map to address(0). The Architect can inject new Metadata into the vacant Token ID and execute a Re-mint to resell at premium pricing. Split: 60% Imperial Reserve / 30% Council Pool / 10% Architect.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+                <button onclick="closeIdentityAuthModal()" class="w-1/2 bg-stone-950 text-stone-400 font-mono text-[10px] py-3 rounded uppercase border border-stone-800 cursor-pointer hover:bg-stone-900 transition-colors">ABORT SCAN</button>
+                <button onclick="executeGatewayUnlock(event)" class="w-1/2 bg-rose-950/60 text-rose-300 border border-rose-700 font-mono font-bold text-[10px] py-3 rounded uppercase hover:bg-rose-900 cursor-pointer transition-colors shadow-[0_0_15px_rgba(153,27,27,0.4)]">AGREE & EXECUTE SCAN 🧬</button>
+            </div>
+        </div>
+    </div>
+    <div id="novaWarnModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[80] hidden items-center justify-center p-4">
+        <div class="chiaroscuro-bg p-6 rounded-2xl border border-red-900/60 max-w-lg w-full shadow-[0_0_50px_rgba(153,27,27,0.4)]">
+            <h3 class="text-sm font-black font-cinzel text-red-500 mb-3 border-b border-stone-900 pb-2 uppercase tracking-wider">
+                ⚠ Uncompromised Integrity Warning
+            </h3>
+            <p class="text-[11px] font-mono text-slate-300 leading-relaxed mb-4">
+                Forensic Integrity Warning: 'Identity DNA' and 'Chrono-Map (Hidden Property)' parameters will be immutably bound to the genesis blockchain deed. This action cannot be revoked or altered under any jurisdiction. Ensure 100% precision before executing the transaction.
+            </p>
+            <label class="flex items-start gap-2 mb-4 cursor-pointer">
+                <input type="checkbox" id="novaAck" class="mt-0.5 accent-red-700 w-4 h-4" />
+                <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wide">
+                    I have thoroughly verified all parameters and acknowledge that this cryptographic binding is completely irreversible.
+                </span>
+            </label>
+            <div class="flex gap-2">
+                <button onclick="closeNovaWarn(false)" class="w-1/2 bg-stone-950 text-stone-400 font-mono text-[10px] py-2.5 rounded uppercase border border-stone-800 hover:bg-stone-900 transition-colors cursor-pointer">ABORT</button>
+                <button id="novaConfirmBtn" onclick="closeNovaWarn(true)" class="w-1/2 btn-gold-master text-[10px] py-2.5 rounded">SIGN TRANSACTION</button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="deedActionFileUploader" class="hidden" accept="image/*,video/*" onchange="processDeedUploadAssignment(event)" />
+
+    <header class="chiaroscuro-bg p-4 md:p-5 rounded-2xl mb-6 relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-600 to-rose-950 flex items-center justify-center font-cinzel font-black text-black text-2xl shadow-[0_0_18px_rgba(217,119,6,0.35)]">Ω</div>
+            <div>
+                <h1 class="text-base md:text-xl font-black tracking-wider uppercase font-cinzel text-stone-100">
+                    IMPERIAL SOVEREIGN <span class="gold-text">ARCHITECTURE</span> <span class="text-xs align-top text-amber-600">v1.2.0</span>
+                </h1>
+                <p class="text-[9px] font-mono text-rose-400/60 uppercase tracking-[0.2em] mt-1">
+                    BASE MAINNET • <span class="font-bold text-stone-300" id="hdrContract">0x431A…4f1e</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-start lg:justify-end">
+            <div class="flex flex-col gap-1">
+                <div id="stagedBridgeStatus" class="text-[10px] text-amber-500 font-mono font-bold uppercase tracking-wider bg-stone-950 border border-rose-950 rounded p-2">
+                    🧳 Permanent Bridge Standby
+                </div>
+                <div class="hidden w-full" id="uploadProgressShell" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="h-1.5 w-full bg-stone-900 rounded-full overflow-hidden border border-stone-800">
+                        <div id="uploadProgressFill" class="h-full w-0 bg-amber-500 transition-[width] duration-200 ease-out" style="will-change:width"></div>
+                    </div>
+                    <div id="uploadProgressLabel" class="mt-0.5 text-[9px] font-mono font-bold text-amber-400 tabular-nums">0%</div>
+                </div>
+            </div>
+            <div id="walletInfo" class="hidden flex-col items-end text-[9px] font-mono uppercase">
+                <span class="text-stone-400">NET: <span id="hdrNetwork" class="text-amber-500 font-bold">—</span></span>
+                <span class="text-stone-400">ADDR: <span id="hdrAddress" class="text-stone-200 font-bold">—</span></span>
+                <span class="text-stone-400">DEED BALANCE: <span id="hdrBalance" class="text-rose-400 font-bold">0</span></span>
+            </div>
+            <button id="btnConnect" onclick="connectWallet(this)" class="px-5 py-2.5 btn-gold-master rounded-xl text-xs">
+                🔗 Connect Sovereign Wallet
+            </button>
+        </div>
+    </header>
+
+    <section class="mb-6 relative z-10">
+        <div onclick="openIdentityAuthModal()" class="scanline-bar chiaroscuro-bg p-6 rounded-2xl cursor-pointer hover:border-blue-500 transition-all shadow-[inset_0_0_20px_rgba(0,0,0,0.9)]" title="INITIALIZE IDENTITY PROBE">
+            <h2 class="gold-vivid text-center font-cinzel font-black text-lg md:text-2xl tracking-[0.25em] opacity-90 hover:opacity-100 transition-all drop-shadow-2xl select-none uppercase">
+                Uncompromised Integrity Protocol
+            </h2>
+        </div>
+    </section>
+    <div id="memberDnaVault" class="hidden mb-6 relative z-10">
+        <div class="chiaroscuro-bg p-6 rounded-2xl border border-rose-950">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-stone-900 pb-3 mb-5 gap-2">
+                <div>
+                    <h2 class="text-lg font-black font-cinzel text-rose-400 uppercase tracking-tight">🧬 FORENSIC IDENTITY DNA LAB (FALANA VS MATA)</h2>
+                    <p class="text-[9px] font-mono text-stone-500 uppercase tracking-wide mt-1">RESTRICTED SYSTEM — HOLDER IDENTITY ACCREDITED BY CRYPTOGRAPHY</p>
+                </div>
+                <span id="labAccessBadge" class="bg-rose-950/40 text-rose-400 border border-rose-800 text-[9px] font-black px-2.5 py-1 tracking-widest uppercase rounded">HOLDER VERIFIED</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <div>
+                        <label class="text-[9px] text-stone-400 font-mono block mb-1 uppercase">CELL IDENTIFIER (TOKEN ID)</label>
+                        <input type="number" id="dnaVerifyTokenId" min="1" max="333" placeholder="TOKEN ID (1-333)" class="w-full bg-stone-950 border border-rose-950 p-2.5 text-xs font-mono text-amber-500 rounded outline-none focus:border-amber-600 transition-all" />
+                    </div>
+                    <button onclick="processIdentityDnaInspectionOnChain()" class="w-full bg-rose-950/40 text-rose-300 border border-rose-700 text-[10px] font-black font-mono py-3 rounded uppercase hover:bg-rose-900/60 transition-all tracking-widest shadow-[0_0_15px_rgba(153,27,27,0.2)] cursor-pointer">
+                        EXTRACT ON-CHAIN STRUCTURAL TRACE — autoMap() 🧬
+                    </button>
+                </div>
+                <div class="lg:col-span-7 bg-stone-950/60 p-4 rounded-xl border border-stone-900 min-h-40 flex flex-col justify-center">
+                    <div id="dnaAnalysisTerminalOut" class="text-center font-mono text-[9px] text-stone-600 uppercase italic">
+                        [AWAITING CELL COORDINATE CAPTURE — INJECT ID TO DECODE FORENSIC MANIFEST]
+                    </div>
+                    <div id="dnaLabDisplay" class="hidden space-y-3">
+                        <div class="p-2 bg-rose-950/20 border border-rose-900/40 rounded text-center">
+                            <span class="text-[7px] font-mono text-rose-400 block tracking-widest uppercase mb-1">// ANCHORED EXTRACTED FORENSIC TEXT</span>
+                            <h1 id="dnaTargetText" class="font-cinzel font-black text-xs md:text-sm tracking-wider text-rose-300">— SUBJECT LOG DATA BLANK —</h1>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[8px] font-mono">
+                            <div class="p-2 bg-black/80 rounded border border-stone-900">
+                                <span class="text-stone-500 block uppercase font-bold">// RAW IDENTITY DNA STRING</span>
+                                <span id="metaRawDna" class="text-stone-300 break-all select-all">—</span>
+                            </div>
+                            <div class="p-2 bg-black/80 rounded border border-stone-900">
+                                <span class="text-stone-500 block uppercase font-bold">// IMMUTABLE CHRONO-MAP PROPERTY</span>
+                                <code id="metaHiddenProperty" class="text-rose-400 break-all">—</code>
+                            </div>
+                            <div class="p-2 bg-black/80 rounded border border-stone-900">
+                                <span class="text-stone-500 block uppercase font-bold">// OPENSEA MAP TRAIT 1</span>
+                                <span id="propDisplay1" class="text-amber-500 font-bold">—</span>
+                            </div>
+                            <div class="p-2 bg-black/80 rounded border border-stone-900">
+                                <span class="text-stone-500 block uppercase font-bold">// OPENSEA MAP TRAIT 2</span>
+                                <span id="propDisplay2" class="text-amber-500 font-bold">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6 relative z-10">
+        <div class="chiaroscuro-bg p-4 rounded-xl border-l-2 border-amber-500">
+            <span class="text-[9px] font-mono uppercase text-stone-500 flex justify-between items-center mb-1">
+                IMPERIAL RESERVE POOL
+                <span id="rpcStatus" class="text-[7px] text-amber-500">◌ RPC SYNC</span>
+            </span>
+            <div id="displayReserve" class="text-xl md:text-2xl font-black gold-text font-mono">0.00 <span class="text-xs text-stone-600">ETH</span></div>
+        </div>
+        <div class="chiaroscuro-bg p-4 rounded-xl border-l-2 border-rose-700">
+            <span class="text-[9px] font-mono uppercase text-stone-500 block mb-1">COUNCIL DIVIDEND TREASURY</span>
+            <div id="displayCouncilPool" class="text-xl md:text-2xl font-black crimson-text font-mono">0.00 <span class="text-xs text-stone-600">ETH</span></div>
+        </div>
+        <div class="chiaroscuro-bg p-4 rounded-xl border-l-2 border-red-700">
+            <span class="text-[9px] font-mono uppercase text-stone-500 block mb-1">SANCTIFIED ACTIVE DEEDS</span>
+            <div id="displaySupply" class="text-xl md:text-2xl font-black red-vivid font-mono">0 / 333</div>
+        </div>
+        <div class="chiaroscuro-bg p-4 rounded-xl border-l-2 border-amber-700">
+            <span class="text-[9px] font-mono uppercase text-stone-500 block mb-1">TRIBUTE TARIFF METRICS</span>
+            <div class="text-xs font-mono text-stone-300 mt-1">
+                MINT: <span id="lblMintPrice" class="text-amber-500 font-bold">0.0</span> | NOVA: <span id="lblNovaFee" class="text-rose-400 font-bold">0.0</span> ETH
+            </div>
+            <div class="text-[9px] font-mono text-stone-500 mt-2 pt-1 border-t border-stone-900">
+                HIST MINTS: <span id="lblHistoricalMint" class="text-stone-200 font-bold">0</span> | RES/NFT: <span id="lblReservePerNFT" class="text-stone-200 font-bold">0.0</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="chiaroscuro-bg p-6 rounded-2xl mb-6 relative z-10 border border-rose-950">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-stone-900 pb-3 mb-5 gap-3">
+            <div>
+                <h2 class="text-lg font-black font-cinzel text-stone-100 uppercase tracking-tight">🗺 Sovereign Node Matrix Layout Map</h2>
+                <p class="text-[9px] font-mono text-stone-500 uppercase tracking-wide">333 STRUCTURAL CELLS • LIVE LEDGER MAPS WITH MEMORY OBJECT CACHE</p>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+                <input type="number" id="gridSearchInput" min="1" max="333" placeholder="ISOLATE NODE (1-333)" class="bg-black border border-stone-900 px-3 py-1.5 text-xs font-mono text-amber-500 rounded outline-none focus:border-amber-600 w-full sm:w-48" />
+                <span class="text-[9px] font-mono text-stone-500 uppercase whitespace-nowrap">ACTIVE: <span id="matrixActiveCount" class="text-amber-500 font-bold">0</span>/333</span>
+            </div>
+        </div>
+        <div id="matrixGridContainer" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 lg:grid-cols-16 gap-1.5 max-h-72 overflow-y-auto scroll-dark pr-2">
+        </div>
+        <div class="flex flex-wrap gap-4 mt-4 text-[8px] font-mono uppercase text-stone-500">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-stone-950 border border-stone-900"></span> Dormant Space</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm border rank-prime"></span> RANK-PRIME COUNCIL (1-10, 50, 100)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm border rank-gold"></span> RANK-GOLDEN COUNCIL (11-99)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm border rank-silver"></span> RANK-SILVER CIPHER COUNCIL (101-200)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm border rank-red"></span> RANK-THE RED MACHINE COUNCIL (201-332)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm border rank-imperial"></span> THE SOVEREIGN 333</span>
+        </div>
+    </section>
+
+    <section class="chiaroscuro-bg p-6 rounded-2xl mb-6 relative z-10 border border-rose-950 shadow-[0_0_25px_rgba(217,119,6,0.1)]">
+        <div class="border-b border-stone-900 pb-3 mb-4">
+            <h2 class="text-base font-black font-cinzel text-amber-500 uppercase tracking-wider">⚡ IMPERIAL ASSET FORGE & TBA REGISTRY</h2>
+            <p class="text-[9px] font-mono text-stone-500 uppercase tracking-wide">PRIMARY TRANSACTION INTERFACE FOR REBIRTH, RE-MINT CYCLES, AND TOKEN BOUND ACCOUNT VERIFICATION</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5 space-y-3">
+                <span class="text-[9px] font-mono text-stone-400 uppercase tracking-wider block">// CRYPTOGRAPHIC ACTION HUB</span>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="triggerForge('REBIRTH', this)" class="btn-rebirth-bright text-xs py-3 rounded-xl font-black tracking-wide">REBIRTH ⚔</button>
+                    <button onclick="triggerForge('REMINT', this)" class="btn-remint-bright text-xs py-3 rounded-xl font-black tracking-wide">REMINT ♺</button>
+                </div>
+                <p class="text-[8px] font-mono text-stone-600 uppercase">EXECUTING CYCLE MODIFICATIONS ASSOCIATED DIRECTLY TO THE ACTIVE DEED POSITION</p>
+            </div>
+            
+            <div class="md:col-span-7 bg-black/60 p-4 rounded-xl border border-stone-900 flex flex-col justify-between">
+                <div>
+                    <span class="text-[9px] font-mono text-amber-500 uppercase tracking-wider block mb-2">// SPECIFIC ACTIVE DEED OWNERSHIP STATE</span>
+                    <div id="activeDeedMetadataDisplay" class="w-full bg-stone-950 border border-stone-900 rounded p-2.5 text-center text-[10px] font-mono text-stone-400 truncate uppercase">
+                        STATION STANDBY // CHOOSE AN ACTIVE CELL FROM MATRIX MAP ABOVE
+                    </div>
+                </div>
+                
+                <div class="mt-3 pt-3 border-t border-stone-900/60">
+                    <label class="text-[8px] text-stone-500 font-mono block mb-1 uppercase tracking-widest">// TOKEN BOUND ACCOUNT (TBA ADDRESS)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="tbaAddressDisplay" readonly placeholder="0x0000000000000000000000000000000000000000" class="flex-grow bg-stone-950 border border-stone-900 p-2 text-[10px] font-mono text-amber-400 rounded outline-none select-all" />
+                        <button onclick="navigator.clipboard.writeText(document.getElementById('tbaAddressDisplay').value); alert('TBA Address Copied!');" class="px-3 bg-stone-900 border border-stone-800 text-stone-300 hover:border-amber-500 hover:text-amber-500 rounded text-[9px] font-mono uppercase font-bold transition-all">COPY TBA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chiaroscuro-bg p-6 rounded-2xl mb-6 relative z-10 border border-rose-950">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-stone-900 pb-3 mb-5 gap-4">
+            <div>
+                <h2 class="text-lg font-black font-cinzel gold-text uppercase tracking-tight">🎬 Real-Time Interactive Canvas Framework (Billboard)</h2>
+                <p class="text-[9px] font-mono text-stone-500 uppercase tracking-wide">4 STRUCTURAL VIDEO PREVIEW SLOTS // 180 DEGREE INSPECTION ROTATOR CANVAS</p>
+            </div>
+            <button onclick="toggleCardFlip()" class="px-4 py-2 bg-rose-900 hover:bg-rose-800 text-white font-black text-xs font-mono rounded-xl transition-all shadow-[0_0_15px_rgba(136,19,55,0.4)] uppercase tracking-wider border border-rose-600">
+                🔄 FLIP INSPECTION CANVAS (180°)
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center justify-items-center lg:justify-items-start">
+            <div class="lg:col-span-4 flex flex-col items-center w-full">
+                <div class="deed-card-container">
+                    <div id="sovereignFlipCard" class="deed-card-inner">
+                        <div id="previewFrontContainer" class="deed-card-front preview-slot border border-amber-600/50 flex flex-col items-center justify-center p-4">
+                            <span class="text-[8px] font-mono text-stone-500 text-center uppercase italic">[ OBVERSE ELEMENT UNINITIALIZED ]</span>
+                        </div>
+                        <div id="previewBackContainer" class="deed-card-back preview-slot border border-rose-900/50 flex flex-col items-center justify-center p-4">
+                            <span class="text-[8px] font-mono text-rose-400 text-center uppercase italic">[ REVERSE ELEMENT UNINITIALIZED ]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-8 w-full">
+                <span class="text-[9px] font-mono text-stone-500 uppercase tracking-widest block mb-3">// CHRONOGRAPH PREVIEW MATRIX (READ-ONLY FOR USERS)</span>
+                <div class="grid grid-cols-2 gap-4 max-w-xl">
+                    <div id="vSlot1" onclick="handleSlotClick(1)" class="preview-slot aspect-[9/16] rounded-xl p-3 flex flex-col justify-between cursor-pointer relative overflow-hidden">
+                        <div class="text-right text-[9px] font-mono text-stone-400 font-bold relative z-10">SLOT #01</div>
+                        <div class="flex-grow flex items-center justify-center relative z-10">
+                            <span class="text-amber-500 text-3xl drop-shadow-[0_0_10px_rgba(217,119,6,0.5)]">▶</span>
+                        </div>
+                        <span id="vSlotStatus1" class="text-[7px] text-stone-400 uppercase mt-1 block text-center relative z-10 font-bold">CONTACT ARCHITECT TO DEPLOY</span>
+                    </div>
+
+                    <div id="vSlot2" onclick="handleSlotClick(2)" class="preview-slot aspect-[9/16] rounded-xl p-3 flex flex-col justify-between cursor-pointer relative overflow-hidden">
+                        <div class="text-right text-[9px] font-mono text-stone-400 font-bold relative z-10">SLOT #02</div>
+                        <div class="flex-grow flex items-center justify-center relative z-10">
+                            <span class="text-amber-500 text-3xl drop-shadow-[0_0_10px_rgba(217,119,6,0.5)]">▶</span>
+                        </div>
+                        <span id="vSlotStatus2" class="text-[7px] text-stone-400 uppercase mt-1 block text-center relative z-10 font-bold">CONTACT ARCHITECT TO DEPLOY</span>
+                    </div>
+
+                    <div id="vSlot3" onclick="handleSlotClick(3)" class="preview-slot aspect-[9/16] rounded-xl p-3 flex flex-col justify-between cursor-pointer relative overflow-hidden">
+                        <div class="text-right text-[9px] font-mono text-stone-400 font-bold relative z-10">SLOT #03</div>
+                        <div class="flex-grow flex items-center justify-center relative z-10">
+                            <span class="text-amber-500 text-3xl drop-shadow-[0_0_10px_rgba(217,119,6,0.5)]">▶</span>
+                        </div>
+                        <span id="vSlotStatus3" class="text-[7px] text-stone-400 uppercase mt-1 block text-center relative z-10 font-bold">CONTACT ARCHITECT TO DEPLOY</span>
+                    </div>
+
+                    <div id="vSlot4" onclick="handleSlotClick(4)" class="preview-slot aspect-[9/16] rounded-xl p-3 flex flex-col justify-between cursor-pointer relative overflow-hidden">
+                        <div class="text-right text-[9px] font-mono text-stone-400 font-bold relative z-10">SLOT #04</div>
+                        <div class="flex-grow flex items-center justify-center relative z-10">
+                            <span class="text-amber-500 text-3xl drop-shadow-[0_0_10px_rgba(217,119,6,0.5)]">▶</span>
+                        </div>
+                        <span id="vSlotStatus4" class="text-[7px] text-stone-400 uppercase mt-1 block text-center relative z-10 font-bold">CONTACT ARCHITECT TO DEPLOY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-12 w-full mt-4">
+                <div class="bg-stone-950 border border-rose-950 rounded-xl p-5">
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <a id="linkSocial1" href="#" target="_blank" class="px-4 py-2 bg-stone-900 border border-stone-800 rounded-lg text-[10px] font-mono uppercase text-stone-300 hover:border-amber-500 hover:text-amber-500 transition-colors">✦ LinkedIn Gateway</a>
+                        <a id="linkSocial2" href="#" target="_blank" class="px-4 py-2 bg-stone-900 border border-stone-800 rounded-lg text-[10px] font-mono uppercase text-stone-300 hover:border-amber-500 hover:text-amber-500 transition-colors">✦ X / Twitter Gateway</a>
+                        <a id="linkSocial3" href="#" target="_blank" class="px-4 py-2 bg-stone-900 border border-stone-800 rounded-lg text-[10px] font-mono uppercase text-stone-300 hover:border-rose-600 hover:text-rose-400 transition-colors">✦ Council Room Discord</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chiaroscuro-bg p-6 rounded-2xl mb-6 relative z-10 border border-rose-950">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-stone-900 pb-3 mb-5 gap-2">
+            <div>
+                <h2 class="text-lg font-black font-cinzel text-stone-100 uppercase tracking-tight">📡 Decentralized Media Transmission Station</h2>
+                <p class="text-[9px] font-mono text-stone-500 uppercase tracking-wide">DIRECT IRYS BRIDGING TRANSMISSION • EXPLICIT MAXIMUM CAPACITY RESTRICTIONS: 300MB</p>
+            </div>
+            <div id="targetBridgeFieldLabel" class="text-[8px] font-mono font-bold text-amber-500 uppercase bg-stone-950 px-2 py-1 border border-stone-900 rounded">
+                TARGET ASPECT: DORMANT (CHOOSE NODES COORD)
+            </div>
+        </div>
+
+        <div class="flex gap-2 mb-5" role="tablist" aria-label="Transmission station selector">
+            <button type="button" role="tab" aria-selected="true" aria-controls="stationFront" onclick="switchStation('front')" id="tabFront" class="tab-btn active flex-1 bg-stone-950 border border-stone-900 rounded-lg py-2.5 text-[10px] font-black font-mono uppercase tracking-wider text-stone-300 transition-all cursor-pointer">OBVERSE TRANSMISSION DECK (FRONT STATION)</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="stationBack" onclick="switchStation('back')" id="tabBack" class="tab-btn flex-1 bg-stone-950 border border-stone-900 rounded-lg py-2.5 text-[10px] font-black font-mono uppercase tracking-wider text-stone-300 transition-all cursor-pointer">REVERSE TRANSMISSION DECK (BACK STATION)</button>
+        </div>
+
+        <div id="stationFront" class="station-panel space-y-4">
+            <div class="flex items-center justify-between bg-stone-950 border border-stone-900 rounded-lg p-3">
+                <span class="text-[10px] font-mono uppercase text-slate-400">
+                    OBVERSE TARGET FILE CLASSIFICATION: 
+                    <input type="radio" name="frontType" value="image" checked class="ml-2 accent-amber-500 cursor-pointer" onchange="onTypeToggle('front')" /> <span class="text-amber-500 font-bold">IMAGE</span> 
+                    / 
+                    <input type="radio" name="frontType" value="video" class="ml-2 accent-rose-500 cursor-pointer" onchange="onTypeToggle('front')" /> <span class="text-rose-500 font-bold">VIDEO ANIMATION</span>
+                </span>
+                <button onclick="executeArchitectCentralizedUpload('front')" class="px-3 py-1.5 bg-amber-700 hover:bg-amber-600 text-black font-bold text-[9px] font-mono uppercase rounded transition-all">STREAM OBVERSE PAYLOAD</button>
+            </div>
+            <div>
+                <label class="text-[9px] text-stone-400 font-mono block mb-1 uppercase">FRONT <span id="frontTypeLabel" class="text-amber-500 font-bold">IMAGE</span> SOURCE REFERENCE URI</label>
+                <input type="text" id="forgeFrontUri" placeholder="e.g. ar://… Manifest mapping output target" class="w-full bg-stone-950 border border-stone-900 p-2.5 text-xs font-mono text-stone-200 rounded outline-none focus:border-amber-600 transition-all" />
+                <p class="text-[8px] font-mono text-stone-600 mt-1 uppercase">MAPS CODE TARGET TO → <span id="frontMapTarget" class="text-amber-500 font-bold">frontURI / imageURI</span></p>
+            </div>
+        </div>
+
+        <div id="stationBack" class="station-panel space-y-4 hidden">
+            <div class="flex items-center justify-between bg-stone-950 border border-stone-900 rounded-lg p-3">
+                <span class="text-[10px] font-mono uppercase text-slate-400">
+                    REVERSE TARGET FILE CLASSIFICATION: 
+                    <input type="radio" name="backType" value="image" checked class="ml-2 accent-amber-500 cursor-pointer" onchange="onTypeToggle('back')" /> <span class="text-amber-500 font-bold">IMAGE</span> 
+                    / 
+                    <input type="radio" name="backType" value="video" class="ml-2 accent-rose-500 cursor-pointer" onchange="onTypeToggle('back')" /> <span class="text-rose-500 font-bold">VIDEO ANIMATION</span>
+                </span>
+                <button onclick="executeArchitectCentralizedUpload('back')" class="px-3 py-1.5 bg-amber-700 hover:bg-amber-600 text-black font-bold text-[9px] font-mono uppercase rounded transition-all">STREAM REVERSE PAYLOAD</button>
+            </div>
+            <div>
+                <label class="text-[9px] text-stone-400 font-mono block mb-1 uppercase">BACK <span id="backTypeLabel" class="text-amber-500 font-bold">IMAGE</span> SOURCE REFERENCE URI</label>
+                <input type="text" id="forgeBackUri" placeholder="e.g. ar://… Manifest mapping output target" class="w-full bg-stone-950 border border-stone-900 p-2.5 text-xs font-mono text-stone-200 rounded outline-none focus:border-amber-600 transition-all" />
+                <p class="text-[8px] font-mono text-stone-600 mt-1 uppercase">MAPS CODE TARGET TO → <span id="backMapTarget" class="text-amber-500 font-bold">backURI / imageURI</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="chiaroscuro-bg p-6 rounded-2xl mb-6 relative z-10 border border-rose-950">
+        <div class="border-b border-stone-900 pb-3 mb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div>
+                <h2 class="text-lg font-black font-cinzel gold-text uppercase tracking-tight">⚡ Master Inscription Ledger Operations</h2>
+                <p class="text-[9px] font-mono text-stone-500 uppercase tracking-wide">IMMUTABLE IDENTITY ASSIGNMENTS • FORGING CRYPTOGRAPHIC CONSENSUS PIPELINES</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label class="text-[9px] text-stone-400 font-mono block mb-1 uppercase">① Target Matrix Cell Identifier (Token ID)</label>
+                <input type="number" id="novaTokenId" min="1" max="333" placeholder="1 - 333 Execution coordinate" class="w-full bg-stone-950 border border-stone-900 p-2.5 text-xs font-mono text-amber-500 rounded outline-none focus:border-amber-600 transition-all" />
+            </div>
+            <div>
+                <label class="text-[9px] text-stone-400 font-mono block mb-1 uppercase">② Embedded Identity DNA String (Forensic String)</label>
+                <input type="text" id="novaDnaInput" placeholder='e.g. Anchor identifier sequence mapping coordinates' class="w-full bg-stone-950 border border-stone-900 p-2.5 text-xs font-mono text-rose-300 rounded outline-none focus:border-rose-600 transition-all" />
+            </div>
+            <div>
+                <label class="text-[9px] text-stone-400 font-mono block mb-1 uppercase">③ Core 4K Portrait High-Performance Media Loop URI</label>
+                <input type="text" id="novaVideoUri" placeholder="ar://… / https://… Destination payload reference address" class="w-full bg-stone-950 border border-stone-900 p-2.5 text-xs font-mono text-amber-400 rounded outline-none focus:border-amber-500 transition-all" />
+            </div>
+            <div>
+                <label class="text-[9px] text-stone-400 font-mono block mb-1 uppercase">④ Sealing Manifest Path (Hidden Property JSON URI)</label>
+                <input type="text" id="novaHiddenInput" placeholder="ar://… Encoded architectural data string address" class="w-full bg-stone-950 border border-rose-950 p-2.5 text-xs font-mono text-rose-400 rounded outline-none focus:border-rose-600 transition-all" />
+            </div>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-4">
+            <div class="p-4 border border-rose-950 rounded-xl bg-black/40">
+                <span class="text-[9px] font-mono text-rose-400 uppercase tracking-widest block mb-3">// ASCENSION & MODIFICATION PROTOCOLS</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="openNovaWarn()" class="btn-gold-master rounded-xl py-3 text-xs">THE_SOVEREIGN_NOVA 🔥</button>
+                    <button onclick="executeUpdateIdentity(this)" class="bg-stone-950 border border-rose-700 text-rose-400 font-black font-mono text-xs py-3 rounded-xl uppercase tracking-wider hover:bg-stone-900 transition-all">COMMIT updateIdentity()</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chiaroscuro-bg p-6 rounded-2xl mb-6 relative z-10 border border-rose-950">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-stone-900 pb-3 mb-5 gap-2">
+            <div>
+                <h2 class="text-lg font-black font-cinzel text-stone-100 uppercase tracking-tight">📡 Imperial Governance Room Ledger</h2>
+                <p class="text-[9px] font-mono text-stone-500 uppercase tracking-wide">RATIFICATION REGISTRY ENGINE // RESTRICTED MANDATE GENERATION PIPELINES</p>
+            </div>
+            <span class="bg-stone-950 text-stone-400 border border-stone-800 text-[9px] font-black px-2.5 py-1 tracking-widest uppercase rounded">ACTIVE MANDATE REGISTER</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+            <div class="lg:col-span-5 space-y-2 max-h-56 overflow-y-auto scroll-dark pr-2" id="proposalBoard">
+                <div class="text-stone-600 text-[10px] italic p-2">[ SYNCHRONIZING LEDGER FLOW DIRECTIVES... ]</div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-black/50 rounded-lg border border-stone-900 p-3"><span class="text-[8px] font-mono uppercase text-stone-500 block">QUORUM TARGET</span><span id="govQuorum" class="text-lg font-black font-mono text-rose-400">199</span></div>
+                <div class="bg-black/50 rounded-lg border border-stone-900 p-3"><span class="text-[8px] font-mono uppercase text-stone-500 block">TOTAL DIRECTIVES</span><span id="govTotalProposals" class="text-lg font-black font-mono text-stone-200">0</span></div>
+                <div class="bg-black/50 rounded-lg border border-stone-900 p-3"><span class="text-[8px] font-mono uppercase text-stone-500 block">MANDATE ID</span><span id="govProposalId" class="text-lg font-black font-mono text-amber-500">—</span></div>
+                <div class="bg-black/50 rounded-lg border border-stone-900 p-3"><span class="text-[8px] font-mono uppercase text-stone-500 block">CHAMBER STATE</span><span id="govState" class="text-xs font-black font-mono text-amber-500 mt-1 block">IDLE</span></div>
+            </div>
+        </div>
+
+        <div class="pt-5 border-t border-stone-900 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="space-y-3 bg-black/40 p-4 rounded-xl border border-stone-900 flex flex-col justify-between">
+                <div>
+                    <span class="text-[8px] font-mono text-stone-400 uppercase tracking-wider block mb-2">// CONFIRM AFFIRMATIVE WEIGHT RATIFICATION</span>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <input type="number" id="voteProposalId" placeholder="MANDATE ID" class="w-full bg-stone-950 border border-stone-900 p-2 text-[10px] font-mono text-stone-200 rounded outline-none" />
+                        <input type="number" id="voteTokenId" min="1" max="333" placeholder="WEIGHT CELL ID" class="w-full bg-stone-950 border border-stone-900 p-2 text-[10px] font-mono text-amber-500 rounded outline-none" />
+                    </div>
+                </div>
+                <button onclick="executeCastVote(this)" class="w-full bg-gradient-to-r from-rose-950 to-rose-700 text-white font-black font-mono text-xs py-3 rounded-lg uppercase tracking-widest hover:brightness-110 transition-all shadow-[0_0_15px_rgba(136,19,55,0.25)] border border-rose-500">🔥 VOTE (AFFIRMATIVE)</button>
+            </div>
+
+            <div class="space-y-3 bg-black/40 p-4 rounded-xl border border-stone-900 flex flex-col justify-between">
+                <div>
+                    <span class="text-[8px] font-mono text-amber-500 uppercase tracking-wider block mb-2">// DISSEMINATE STRUCTURAL DIRECTIVE (COUNCIL 12 ONLY)</span>
+                    <div class="grid grid-cols-3 gap-2 mb-2">
+                        <input type="text" id="propAmountInput" placeholder="ETH AMT" class="bg-stone-950 border border-stone-900 p-2 text-[9px] font-mono text-stone-200 rounded outline-none" />
+                        <input type="text" id="propTargetInput" placeholder="PAYEE HEX ADDR" class="bg-stone-950 border border-stone-900 p-2 text-[9px] font-mono text-stone-200 rounded outline-none" />
+                        <input type="number" id="propDurationInput" min="1" max="30" placeholder="DAYS (1-30)" class="bg-stone-950 border border-stone-900 p-2 text-[9px] font-mono text-stone-200 rounded outline-none" />
+                    </div>
+                </div>
+                <button onclick="executeCreateProposal(this)" class="w-full bg-stone-950 border border-amber-600 text-amber-400 font-black font-mono text-[10px] py-3 rounded-lg uppercase tracking-wider hover:bg-stone-900 transition-all shadow-[0_0_15px_rgba(217,119,6,0.15)]">⚡ PROPOSE SYSTEM MODIFICATION</button>
+            </div>
+
+            <div class="space-y-3 bg-black/40 p-4 rounded-xl border border-stone-900 flex flex-col justify-between">
+                <div>
+                    <span class="text-[8px] font-mono text-rose-400 uppercase tracking-wider block mb-2">// TIMELOCK APPRAISAL MACHINERY PIPELINES</span>
+                    <input type="number" id="timelockActionProposalId" placeholder="TARGET MANDATE DIRECTIVE ID" class="w-full bg-stone-950 border border-stone-900 p-2 text-[10px] font-mono text-stone-200 rounded outline-none mb-2" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="executeQueueProposal(document.getElementById('timelockActionProposalId').value, this)" class="bg-stone-950 border border-rose-800 text-rose-400 font-bold font-mono text-[10px] py-3 rounded-lg uppercase hover:bg-stone-900 transition-all">QUEUE TIMELOCK</button>
+                    <button onclick="triggerExecuteProposal(document.getElementById('timelockActionProposalId').value, this)" class="bg-rose-900 text-white font-black font-mono text-[10px] py-3 rounded-lg uppercase hover:bg-rose-800 transition-all shadow-[0_0_15px_rgba(136,19,55,0.4)] border border-rose-600">RELEASE ASSETS</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chiaroscuro-bg p-6 rounded-2xl mb-6 relative z-10 border border-rose-950">
+        <div class="border-b border-stone-900 pb-3 mb-5">
+            <h2 class="text-lg font-black font-cinzel text-stone-100 uppercase tracking-tight">👑 Treasury Extraction Operations</h2>
+            <p class="text-[9px] font-mono text-stone-500 uppercase tracking-wide">SECURE DIVIDEND CLAIMING & FIXED EXIT INFRASTRUCTURE SEPARATED</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 flex flex-col justify-center">
+                <div class="bg-stone-950 p-4 rounded-xl border border-stone-900 shadow-[inset_0_0_20px_rgba(0,0,0,0.9)]">
+                    <label class="text-[10px] text-stone-400 font-mono font-bold block mb-2 uppercase tracking-widest text-center border-b border-stone-900 pb-2">TARGET CELL POSITION IDENTIFIER</label>
+                    <input type="number" id="settleTokenId" min="1" max="333" placeholder="Token ID (1-333) coordinate input" class="w-full bg-black border border-stone-800 p-3 text-sm font-mono text-center text-white rounded outline-none focus:border-amber-500 transition-all mb-4" />
+                    
+                    <div class="bg-black/80 border border-stone-900 rounded-lg p-3 text-[10px] font-mono space-y-2">
+                        <div class="flex justify-between items-center"><span class="text-stone-500">RESERVE SCALE PER CELL:</span><span class="text-stone-200" id="exitResPerNft">0.0000 ETH</span></div>
+                        <div class="flex justify-between items-center border-t border-stone-900 pt-2"><span class="text-stone-500">EST REPATRIATION (85%):</span><span class="text-rose-400 font-bold" id="exitRefund">0.0000 ETH</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-stone-950 border border-rose-950 p-5 rounded-xl flex flex-col justify-between shadow-[0_0_20px_rgba(217,119,6,0.05)] hover:border-amber-600/40 transition-colors">
+                    <div>
+                        <h3 class="text-amber-500 font-black font-mono text-sm mb-2 uppercase tracking-wider flex items-center gap-2"><span>💎</span> Claim Council Reward</h3>
+                        <p class="text-[10px] text-stone-400 font-mono mb-4 leading-relaxed">
+                            Extract your accumulated proportional dividends from the Imperial Treasury. <br><b class="text-amber-400">This is a strictly SAFE operation.</b> Your node identity and matrix position remain completely intact and undisturbed.
+                        </p>
+                    </div>
+                    <button onclick="executeClaimReward(this)" class="w-full bg-amber-700 hover:bg-amber-600 text-black font-black text-xs py-3.5 rounded-lg uppercase tracking-widest transition-all shadow-[0_0_15px_rgba(217,119,6,0.35)] border border-amber-400">CLAIM DIVIDEND REWARD</button>
+                </div>
+
+                <div class="bg-stone-950 border border-red-950 p-5 rounded-xl flex flex-col justify-between shadow-[0_0_20px_rgba(220,38,38,0.05)] hover:border-red-700/50 transition-colors">
+                    <div>
+                        <h3 class="text-red-500 font-black font-mono text-sm mb-2 uppercase tracking-wider flex items-center gap-2"><span>🩸</span> Sovereign Immolation</h3>
+                        <p class="text-[10px] text-stone-400 font-mono mb-4 leading-relaxed">
+                            Execute the Sovereign Ultimatum protocol. <b class="text-red-400">This action permanently destroys this node (Burn to address(0)).</b> You will immediately reclaim 85% of the macro pool reserve value. Irreversible.
+                        </p>
+                    </div>
+                    <button onclick="executeSovereignSupport(this)" class="w-full bg-red-800 hover:bg-red-700 text-white font-black text-xs py-3.5 rounded-lg uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(220,38,38,0.4)] border border-red-500">LIQUIDATE & IMMOLATE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="adminSector" class="admin-locked chiaroscuro-bg p-6 rounded-2xl mb-6 relative z-10 border border-rose-950 shadow-[0_0_35px_rgba(0,0,0,0.9)] hidden">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-stone-900 pb-3 mb-5 gap-2">
+            <div>
+                <h2 class="text-lg font-black font-cinzel text-rose-500 uppercase tracking-tight">👑 Imperial Override Console (สิทธิ์สถาปนิก)</h2>
+                <p class="text-[9px] font-mono text-stone-600 uppercase tracking-wide">// RESTRICTED OVERRIDE OPERATIONS DETECTED BY ON-CHAIN PRIVILEGES</p>
+            </div>
+            <span class="bg-rose-950/20 text-rose-600 border border-rose-900/30 text-[9px] font-black px-2.5 py-1 tracking-widest uppercase rounded">CONSOLE MANAGEMENT</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="space-y-4 border border-stone-900 p-4 rounded-xl bg-black/40">
+                <span class="text-[10px] font-mono font-bold text-amber-500 uppercase tracking-widest block border-b border-stone-900 pb-1">⚙ MANIFEST COMPONENT (7 AUTO-MAP FIELDS)</span>
+                <div>
+                    <label class="text-[8px] text-stone-500 font-mono block mb-1">ROOT PROPERTY NAME</label>
+                    <input type="text" id="propName" value="Transfer Freedom" class="w-full bg-stone-950 border border-stone-900 p-2 text-[10px] font-mono text-stone-200 rounded outline-none" />
+                </div>
+                <div class="space-y-2 max-h-64 overflow-y-auto scroll-dark pr-1">
+                    <div class="bg-stone-950 p-2 rounded border border-stone-900">
+                        <input type="text" id="propKey1" value="Transfer Freedom" class="w-full bg-black border border-stone-900 p-1.5 text-[8px] font-mono mb-1 text-stone-400" />
+                        <input type="text" id="prop1" value="Absolute 24/7 P2P Access" class="w-full bg-black border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                    </div>
+                    <div class="bg-stone-950 p-2 rounded border border-stone-900">
+                        <input type="text" id="propKey2" value="Legal Status" class="w-full bg-black border border-stone-900 p-1.5 text-[8px] font-mono mb-1 text-stone-400" />
+                        <input type="text" id="prop2" value="Vietnam DTI Law 2026" class="w-full bg-black border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                    </div>
+                    <div class="bg-stone-950 p-2 rounded border border-stone-900">
+                        <input type="text" id="propKey3" value="RANK" class="w-full bg-black border border-stone-900 p-1.5 text-[8px] font-mono mb-1 text-stone-400" />
+                        <input type="text" id="prop3" value="THE COUNCIL PRIME 1-10,50,100 / Golden 11-99 / Silver 101-200 / RED MACHINE 201-332 / SOVEREIGN NEVER DIE 333 ♠️" class="w-full bg-black border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                    </div>
+                    <div class="bg-stone-950 p-2 rounded border border-stone-900">
+                        <input type="text" id="propKey4" value="Integrity" class="w-full bg-black border border-stone-900 p-1.5 text-[8px] font-mono mb-1 text-stone-400" />
+                        <input type="text" id="prop4" value="Uncompromised Integrity Protocol" class="w-full bg-black border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                    </div>
+                    <div class="bg-stone-950 p-2 rounded border border-stone-900">
+                        <input type="text" id="propKey5" value="Exit Status" class="w-full bg-black border border-stone-900 p-1.5 text-[8px] font-mono mb-1 text-stone-400" />
+                        <input type="text" id="prop5" value="Sovereign Support" class="w-full bg-black border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                    </div>
+                    <div class="bg-stone-950 p-2 rounded border border-stone-900">
+                        <input type="text" id="propKey6" value="LEGAL PRECEDENT" class="w-full bg-black border border-stone-900 p-1.5 text-[8px] font-mono mb-1 text-stone-400" />
+                        <input type="text" id="prop6" value="Falana v. Meta Standard" class="w-full bg-black border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                    </div>
+                    <div class="bg-stone-950 p-2 rounded border border-stone-900">
+                        <input type="text" id="propKey7" value="Jurisdiction Legal Status" class="w-full bg-black border border-stone-900 p-1.5 text-[8px] font-mono mb-1 text-stone-400" />
+                        <input type="text" id="prop7" value="DTI Law Vietnam" class="w-full bg-black border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                    </div>
+                </div>
+                <button onclick="buildAndUploadMetadata(this)" class="w-full bg-gradient-to-r from-amber-900 to-amber-700 text-black font-black font-mono text-[10px] py-2.5 rounded-lg uppercase tracking-wider">COMPILE & TRANSMIT MANIFEST JSON</button>
+            </div>
+
+            <div class="space-y-3 border border-stone-900 p-4 rounded-xl bg-black/40">
+                <span class="text-[10px] font-mono text-amber-600 font-bold uppercase tracking-wider block border-b border-stone-900 pb-1">// CHRONOGRAPH LINK DEPLOYMENT CONSOLE</span>
+                
+                <div class="space-y-2">
+                    <div>
+                        <label class="text-[8px] text-stone-400 font-mono block">SLOT #01 TARGET URI</label>
+                        <div class="flex gap-1">
+                            <input type="text" id="vSlotUri1" placeholder="ar://..." class="flex-grow bg-stone-950 border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                            <button onclick="applySlotToNova(1)" class="px-2 bg-rose-950 border border-rose-700 text-rose-300 text-[8px]">APPLY</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[8px] text-stone-400 font-mono block">SLOT #02 TARGET URI</label>
+                        <div class="flex gap-1">
+                            <input type="text" id="vSlotUri2" placeholder="ar://..." class="flex-grow bg-stone-950 border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                            <button onclick="applySlotToNova(2)" class="px-2 bg-rose-950 border border-rose-700 text-rose-300 text-[8px]">APPLY</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[8px] text-stone-400 font-mono block">SLOT #03 TARGET URI</label>
+                        <div class="flex gap-1">
+                            <input type="text" id="vSlotUri3" placeholder="ar://..." class="flex-grow bg-stone-950 border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                            <button onclick="applySlotToNova(3)" class="px-2 bg-rose-950 border border-rose-700 text-rose-300 text-[8px]">APPLY</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[8px] text-stone-400 font-mono block">SLOT #04 TARGET URI</label>
+                        <div class="flex gap-1">
+                            <input type="text" id="vSlotUri4" placeholder="ar://..." class="flex-grow bg-stone-950 border border-stone-900 p-1.5 text-[9px] font-mono text-stone-200" />
+                            <button onclick="applySlotToNova(4)" class="px-2 bg-rose-950 border border-rose-700 text-rose-300 text-[8px]">APPLY</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3 border border-stone-900 p-4 rounded-xl bg-black/40">
+                <span class="text-[10px] font-mono text-rose-400 font-bold uppercase tracking-wider block border-b border-stone-900 pb-1">// MACRO POLICIES & RE-MINT CYCLE</span>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="text-[8px] text-stone-500 font-mono block">MINT FEE ETH</label><input type="number" step="0.001" id="inputAdminMint" class="w-full bg-black border border-stone-900 p-2 text-xs font-mono text-amber-500 rounded" /></div>
+                    <div><label class="text-[8px] text-stone-500 font-mono block">NOVA FEE ETH</label><input type="number" step="0.001" id="inputAdminNova" class="w-full bg-black border border-stone-900 p-2 text-xs font-mono text-rose-400 rounded" /></div>
+                </div>
+                <button onclick="executeSetParams(this)" class="w-full bg-amber-700 text-black font-black font-mono text-[9px] py-2 rounded uppercase">RATIFY setParams</button>
+                <div class="pt-1">
+                    <label class="text-[8px] text-stone-500 font-mono block">GLOBAL BASE TARGET URI</label>
+                    <input type="text" id="inputBaseUri" class="w-full bg-black border border-stone-900 p-2 text-xs font-mono text-stone-200 rounded" />
+                </div>
+                <button onclick="executeSetBaseUri(this)" class="w-full bg-stone-950 border border-amber-700 text-amber-400 font-black font-mono text-[9px] py-2 rounded uppercase">AMEND setBaseURI</button>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="executeContractPause(true, this)" class="bg-rose-950 border border-rose-800 text-rose-400 font-mono text-[9px] py-1.5 rounded uppercase">PAUSE</button>
+                    <button onclick="executeContractPause(false, this)" class="bg-stone-950 border border-amber-800 text-amber-400 font-mono text-[9px] py-1.5 rounded uppercase">UNPAUSE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="robotPanel" class="admin-locked chiaroscuro-bg mt-6 p-4 rounded-xl border border-stone-900 font-mono text-[10px] space-y-3 hidden">
+        <span class="text-amber-500 font-bold uppercase block">// ARCHITECT COMMUNICATION CHANNELS ALIGNMENT</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div><label class="block text-[8px] text-stone-500 mb-1">LINKEDIN LINK</label><input type="text" id="inputLink1" class="w-full bg-black border border-stone-900 p-2 rounded text-stone-300" /></div>
+            <div><label class="block text-[8px] text-stone-500 mb-1">X / TWITTER LINK</label><input type="text" id="inputLink2" class="w-full bg-black border border-stone-900 p-2 rounded text-stone-300" /></div>
+            <div><label class="block text-[8px] text-stone-500 mb-1">DISCORD ROOM LINK</label><input type="text" id="inputLink3" class="w-full bg-black border border-stone-900 p-2 rounded text-stone-300" /></div>
+        </div>
+        <button onclick="saveArchitectGateways(this)" class="px-4 py-2 bg-amber-700 text-black font-black text-[9px] rounded uppercase">RE-ALIGN VECTORS</button>
+    </div>
+
+    <section class="chiaroscuro-bg mt-6 p-4 rounded-xl border border-stone-900">
+        <span class="text-[9px] font-mono text-stone-500 uppercase block border-b border-stone-900 pb-1.5">// SYSTEM EVENT REAL-TIME TELEMETRY STREAM LOG</span>
+        <div id="systemLogBox" class="mt-2 text-[8px] font-mono h-24 overflow-y-auto scroll-dark text-stone-600 space-y-1 select-text">
+            <div>[SYSTEM ONLINE] Ready for execution parameters entry.</div>
+        </div>
+    </section>
+
+    <footer class="mt-4 chiaroscuro-bg p-3 rounded-xl font-mono text-[9px] text-stone-600 relative z-10">
+        <div id="systemFooterLog" class="h-12 overflow-y-auto leading-relaxed scroll-dark">> [SYSTEM]: Integrity scan complete. Global nodes aligned. No external backend infrastructure recognized pursuant to the autarchic provisions of the Machiavellian Protocol.</div>
+    </footer>
+    
+    <script>
+"use strict";
+
+const CONTRACT_ADDRESS = "0x431AD56e518eF044c65a6a3512ADd63657B94f1e";
+const WETH_ADDRESS = "0x4200000000000000000000000000000000000006";
+
+const BASE_MAINNET_CHAIN_ID = '0x2105'; 
+const BASE_MAINNET_PARAMS = {
+    chainId: BASE_MAINNET_CHAIN_ID,
+    chainName: 'Base',
+    nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+    rpcUrls: ['https://mainnet.base.org'],
+    blockExplorerUrls: ['https://basescan.org']
+};
+
+const CONTRACT_ABI = [
+    "constructor(address _architect, address _weth)",
+    "error AgendaSetterOnly()",
+    "error AlreadyActive()",
+    "error AlreadyQueued()",
+    "error AlreadyVoted()",
+    "error ERC721NonexistentToken(uint256 tokenId)",
+    "error EnforcedPause()",
+    "error Executed()",
+    "error ExpectedPause()",
+    "error GenesisIncomplete()",
+    "error GenesisNotForged()",
+    "error InvalidDuration()",
+    "error InvalidTokenId()",
+    "error LowFee()",
+    "error LowTribute()",
+    "error MajorityNotMet()",
+    "error NoReward()",
+    "error NoWETHBalance()",
+    "error NonexistentToken()",
+    "error NotEligible()",
+    "error NotOwner()",
+    "error ReserveLow()",
+    "error SanctifyFirst()",
+    "error TokenLockedInVoting()",
+    "error TokenLockedPermanently()",
+    "error TokenStillActive()",
+    "error TransferFailed()",
+    "error UnauthorizedIdentity()",
+    "error VotingPeriodActive()",
+    "event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId)",
+    "event ApprovalForAll(address indexed owner, address indexed operator, bool approved)",
+    "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+    "event Paused(address account)",
+    "event ProposalCreated(uint256 indexed proposalId)",
+    "event ProposalExecuted(uint256 indexed proposalId)",
+    "event ProposalQueued(uint256 indexed proposalId, uint256 executionTime)",
+    "event ReserveClaimed(address indexed user, uint256 indexed tokenId, uint256 amount)",
+    "event SovereignForged(address indexed owner, uint256 indexed tokenId)",
+    "event SovereignSanctified(uint256 indexed tokenId, string dna)",
+    "event Transfer(address indexed from, address indexed to, uint256 indexed tokenId)",
+    "event Unpaused(address account)",
+    "function ABSOLUTE_QUORUM() view returns (uint256)",
+    "function ERC6551_REGISTRY() view returns (address)",
+    "function MAX_SUPPLY() view returns (uint256)",
+    "function SOVEREIGN_REBIRTH(uint256 t, string memory front, string memory back) external payable",
+    "function SOVEREIGN_REMINT(uint256 t, string memory front, string memory back) external payable",
+    "function TBA_IMPL() view returns (address)",
+    "function THE_SOVEREIGN_NOVA(uint256 t, string memory dna, string memory video, string memory hidden) external payable",
+    "function TIMELOCK_DELAY() view returns (uint256)",
+    "function WETH() view returns (address)",
+    "function accCouncilRewardPerNode() view returns (uint256)",
+    "function activeDeedsCount() view returns (uint256)",
+    "function activeDividendCouncilCount() view returns (uint256)",
+    "function actualReserve() view returns (uint256)",
+    "function approve(address to, uint256 tokenId) external",
+    "function architect() view returns (address)",
+    "function balanceOf(address owner) view returns (uint256)",
+    "function baseURI() view returns (string)",
+    "function castVote(uint256 pId, uint256 t) external",
+    "function claimReward(uint256 t) external",
+    "function createProposal(uint256 amount, address payable target, uint256 duration) external",
+    "function executeProposal(uint256 pId) external",
+    "function extractWETHRoyalty() external",
+    "function genesisMinted(uint256) view returns (bool)",
+    "function getAllActiveTokens() view returns (uint256[] memory)",
+    "function getApproved(uint256 tokenId) view returns (address)",
+    "function getDeedData(uint256 t) view returns (address owner, bool active, bool sanctified, string memory front, string memory back, string memory video, string memory dna, string memory hidden)",
+    "function getTBA(uint256 t) view returns (address)",
+    "function hasVoted(uint256, uint256) view returns (bool)",
+    "function isApprovedForAll(address owner, address operator) view returns (bool)",
+    "function isCouncil(uint256 t) view returns (bool)",
+    "function isCouncilHolder(address user) view returns (bool)",
+    "function isDividendEligible(uint256 t) view returns (bool)",
+    "function mintPrice() view returns (uint256)",
+    "function name() view returns (string)",
+    "function novaFee() view returns (uint256)",
+    "function owner() view returns (address)",
+    "function ownerOf(uint256 tokenId) view returns (address)",
+    "function pause() external",
+    "function paused() view returns (bool)",
+    "function pendingCouncilRewards() view returns (uint256)",
+    "function proposalCount() view returns (uint256)",
+    "function proposals(uint256) view returns (uint256 amount, address payable target, uint256 massVotes, uint256 deadline, uint256 queuedAt, bool executed)",
+    "function queueProposal(uint256 pId) external",
+    "function registry(uint256) view returns (string frontURI, string backURI, string videoURI, string identityDNA, string hiddenProperty, bool isActivated, bool isSanctified, uint256 rewardDebt)",
+    "function renounceOwnership() external",
+    "function rewardCredit(uint256) view returns (uint256)",
+    "function royaltyInfo(uint256 tokenId, uint256 salePrice) view returns (address receiver, uint256 amount)",
+    "function safeTransferFrom(address from, address to, uint256 tokenId) external",
+    "function safeTransferFrom(address from, address to, uint256 tokenId, bytes memory data) external",
+    "function setApprovalForAll(address operator, bool approved) external",
+    "function setBaseURI(string memory uri) external",
+    "function setParams(uint256 mint_, uint256 nova_) external",
+    "function sovereignSupport(uint256 t) external",
+    "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+    "function symbol() view returns (string)",
+    "function tokenIsCouncil(uint256)",
+    "function tokenIsDividendEligible(uint256)",
+    "function tokenURI(uint256 tokenId) view returns (string)",
+    "function tokenVotingLockUntil(uint256) view returns (uint256)",
+    "function totalHistoricalMint() view returns (uint256)",
+    "function totalSupply() view returns (uint256)",
+    "function treasuryStatus() view returns (uint256 reserve, uint256 pendingRewards, uint256 activeSupply, uint256 historicalMint, uint256 reservePerNFT)",
+    "function unpause() external",
+    "function updateIdentity(uint256 t, string memory front, string memory back, string memory video) external",
+    "function walletOfOwner(address owner) view returns (uint256[] memory)"
+];
+
+let provider, signer, secureContract, irys;
+let readOnlyProvider, readOnlyContract;
+let pollingInterval = null; 
+
+const GLOBAL_NODE_CACHE = {};
+
+let isFetchingProposalsLock = false; 
+let searchDebounceTimer = null;
+
+let activeTargetDeedUploadSlot = null;
+let globalSelectedTokenId = null;
+let currentAuditSession = 0;
+
+let currentLoadedMediaData = { 
+    front: "", frontType: "image", 
+    back: "", backType: "image", 
+    video: "", videoType: "video" 
+};
+
+let arweaveTargetFieldType = ""; 
+
+function getImperialRank(tokenId) {
+    const id = parseInt(tokenId);
+    if(isNaN(id)) return "UNASSIGNED";
+    if ([1,2,3,4,5,6,7,8,9,10,50,100].includes(id)) return "THE COUNCIL PRIME";
+    if (id >= 11 && id <= 100) return "THE COUNCIL GOLDEN";
+    if (id >= 101 && id <= 200) return "THE COUNCIL SILVER CIPHER";
+    if (id >= 201 && id <= 332) return "THE COUNCIL RED MACHINE";
+    if (id === 333) return "THE IMPERIAL SOVEREIGN DEED 333";
+    return "UNKNOWN ENTITY";
+}
+
+function decodeContractError(err) {
+    if (!secureContract) return err.message || "Unknown execution error";
+    try {
+        if (err.data) {
+            const decodedError = secureContract.interface.parseError(err.data);
+            if (decodedError?.name) return decodedError.name;
+        } else if (err.error?.data?.originalError?.data) {
+            const decodedError = secureContract.interface.parseError(err.error.data.originalError.data);
+            if (decodedError?.name) return decodedError.name;
+        }
+        const match = (err.message || "").match(/custom error '([a-zA-Z0-9_]+)'/);
+        if (match) return match[1];
+    } catch (e) {
+        console.warn("Silent execution: Error signature extraction bypassed.", e);
+    }
+    return err.reason || err.message || "Transaction reverted by EVM";
+}
+
+async function fetchWithCacheSovereign(url, signal = null) {
+    if (!url || url.trim() === "") return url;
+    let cache = null;
+    try {
+        cache = await caches.open('sovereign-matrix-cache-v1');
+        const cachedResponse = await cache.match(url);
+        if (cachedResponse) {
+            const blob = await cachedResponse.blob();
+            return URL.createObjectURL(blob);
+        }
+    } catch (e) {
+        console.warn("Storage exception: Cache API unavailable. Proceeding direct stream.");
+    }
+    
+    try {
+        let cleanUri = url.startsWith('ar://') ? url.replace('ar://', '') : url;
+        const fetchFromGateway = async (gatewayUrl) => {
+            const res = await fetch(gatewayUrl, { signal });
+            if (!res.ok) throw new Error("Gateway failure");
+            return await res.blob();
+        };
+
+        const fetchMission = url.startsWith('ar://') 
+            ? Promise.any([
+                fetchFromGateway(`https://mainnet.irys.xyz/${cleanUri}`),
+                fetchFromGateway(`https://arweave.net/${cleanUri}`)
+              ]).catch(() => { throw new Error("ALL_GATEWAYS_FAILED"); })
+            : fetchFromGateway(url);
+
+        const timeoutGuardian = (ms) => new Promise((_, reject) => {
+            const timer = setTimeout(() => reject(new Error("GATEWAY_TIMEOUT")), ms);
+            if (signal) signal.addEventListener('abort', () => clearTimeout(timer));
+        });
+
+        const blob = await Promise.race([fetchMission, timeoutGuardian(3500)]);
+
+        if (cache) {
+            const responseToCache = new Response(blob);
+            await cache.put(url, responseToCache);
+        }
+        return URL.createObjectURL(blob);
+    } catch (err) {
+        return url.startsWith('ar://') ? `https://mainnet.irys.xyz/${url.replace('ar://', '')}` : url;
+    }
+}
+
+function showNotification(msg, type = 'error') {
+    const popup = document.createElement('div');
+    const bgColor = type === 'error' 
+        ? 'bg-red-950 border border-red-500 text-red-100 shadow-[0_0_15px_rgba(239,68,68,0.3)]' 
+        : 'bg-emerald-950 border border-emerald-500 text-emerald-100 shadow-[0_0_15px_rgba(16,185,129,0.3)]';
+    
+    popup.className = `fixed top-5 right-5 z-[9999] p-4 rounded font-mono text-xs transition-all duration-500 opacity-0 translate-y-[-20px] ${bgColor}`;
+    popup.style.maxWidth = '350px';
+    
+    const titleDiv = document.createElement('div');
+    titleDiv.className = 'font-bold mb-1';
+    titleDiv.textContent = type === 'error' ? '⚠️ SYSTEM EXCEPTION' : '✅ SYSTEM NOTICE';
+    
+    const msgDiv = document.createElement('div');
+    msgDiv.textContent = msg;
+
+    popup.appendChild(titleDiv);
+    popup.appendChild(msgDiv);
+    
+    document.body.appendChild(popup);
+    
+    requestAnimationFrame(() => {
+        popup.classList.remove('opacity-0', 'translate-y-[-20px]');
+        popup.classList.add('opacity-100', 'translate-y-0');
+    });
+
+    setTimeout(() => {
+        popup.classList.remove('opacity-100', 'translate-y-0');
+        popup.classList.add('opacity-0', 'translate-y-[-20px]');
+        setTimeout(() => popup.remove(), 500);
+    }, 4500);
+}
+
+function validateSovereignInput(text) {
+    if (!text) return "";
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/\//g, "&#x2F;");
+}
+
+function isValidSovereignInput(text) {
+    if (!text) return true;
+    const maliciousPattern = /[<>&"'/]/;
+    return !maliciousPattern.test(text);
+}
+
+function validateTokenRange(id) {
+    const parsed = parseInt(id, 10);
+    if (isNaN(parsed) || parsed < 1 || parsed > 333) {
+        showNotification(`Input Validation Failed: Token ID must be explicitly between 1 and 333. You entered: ${id}`, "error");
+        return false;
+    }
+    return parsed;
+}
+
+function openIdentityAuthModal() { document.getElementById('identityAuthModal')?.classList.remove('hidden'); }
+function closeIdentityAuthModal() { document.getElementById('identityAuthModal')?.classList.add('hidden'); }
+
+function requestFundConfirmation(amountEth) {
+    return new Promise((resolve) => {
+        const modal = document.getElementById('fundConfirmModal');
+        document.getElementById('fundAmountDisplay').textContent = amountEth;
+        modal.classList.remove('hidden');
+
+        window.resolveFundConfirm = (res) => {
+            modal.classList.add('hidden');
+            resolve(res);
+        };
+    });
+}
+
+async function checkHolding(account) {
+    const activeContract = secureContract || readOnlyContract;
+    if (!activeContract) return false;
+    try {
+        const userTokens = await activeContract.walletOfOwner(account);
+        return userTokens.length > 0;
+    } catch (err) {
+        console.error("Token-Gated Logic Interrogation Failure:", err);
+        return false;
+    }
+}
+
+async function autoMap(tokenId) {
+    if (GLOBAL_NODE_CACHE[tokenId]) return GLOBAL_NODE_CACHE[tokenId];
+    const activeContract = secureContract || readOnlyContract;
+    if (!activeContract) return null;
+
+    try {
+        const tokenBigNum = ethers.BigNumber.from(tokenId);
+        const [deedData, tokenUri] = await Promise.all([
+            activeContract.getDeedData(tokenBigNum),
+            activeContract.tokenURI(tokenBigNum)
+        ]);
+
+        let metadata = null;
+        if (tokenUri && tokenUri.trim() !== "") {
+            let cleanUri = tokenUri;
+            if (tokenUri.startsWith("ar://")) cleanUri = tokenUri.replace("ar://", "https://mainnet.irys.xyz/");
+            else if (tokenUri.startsWith("ipfs://")) cleanUri = tokenUri.replace("ipfs://", "https://ipfs.io/ipfs/");
+
+            try {
+                const metaResponse = await Promise.race([
+                    fetch(cleanUri),
+                    new Promise((_, reject) => setTimeout(() => reject(new Error("METADATA_TIMEOUT")), 2000))
+                ]);
+                if (metaResponse.ok) metadata = await metaResponse.json();
+            } catch (e) {
+                console.warn(`[NODE #${tokenId}] Metadata fetch decoupled to optimize thread speed.`);
+            }
+        }
+
+        const result = {
+            tokenId: tokenId, owner: deedData[0], isActivated: deedData[1], isSanctified: deedData[2],
+            front: deedData[3] || "", back: deedData[4] || "", video: deedData[5] || "",
+            dna: deedData[6] || "", hiddenProperty: deedData[7] || "", rawMetadata: metadata 
+        };
+
+        GLOBAL_NODE_CACHE[tokenId] = result;
+        return result;
+    } catch (err) {
+        console.error("CRITICAL EXCEPTION IN FORENSIC AUTOMAP ENGINE:", err);
+        return null;
+    }
+}
+
+function executeArchitectCentralizedUpload(type) {
+    if (globalSelectedTokenId === null) {
+        showNotification("Centralized Controller Exception: กรุณาเลือกพิกัดเซลล์ Token ID บน Matrix ก่อนสั่งการ", "error");
+        return;
+    }
+    openDeedUploadTrigger(globalSelectedTokenId, type);
+}
+
+function resetAdminInputs() {
+    const inputsToClear = ['forgeFrontUri', 'forgeBackUri', 'novaVideoUri', 'novaDnaInput', 'novaHiddenInput'];
+    inputsToClear.forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.value = "";
+    });
+}
+
+async function executeGatewayUnlock(event) {
+    if (!secureContract || !signer) {
+        showNotification("CRITICAL ERROR: WALLET NOT CONNECTED - กรุณาเชื่อมต่อกระเป๋าก่อน", "error");
+        return;
+    }
+    
+    const btn = toggleButtonLoading(event, true);
+    try {
+        const address = await signer.getAddress();
+        const isHoldingDeed = await checkHolding(address);
+
+        if (isHoldingDeed) {
+            const userTokens = await secureContract.walletOfOwner(address);
+            const ownedIds = userTokens.map(t => t.toString()).join(", ");
+
+            closeIdentityAuthModal();
+            const vault = document.getElementById('memberDnaVault');
+            if(vault) {
+                vault.classList.remove('hidden');
+                document.getElementById('dnaVerifyTokenId').value = userTokens[0].toString();
+                vault.scrollIntoView({ behavior: 'smooth' });
+            }
+            appendLog(`ACCESS GRANTED: ยืนยันสิทธิ์ผู้ถือครองโฉนดหมายเลข [${ownedIds}] ปลดล็อคห้องแลปสำเร็จ`, "text-cyan-400 font-bold");
+            showNotification(`ยินดีต้อนรับ! คุณเข้าใช้งานด้วยสิทธิ์ผู้ถือโฉนดหมายเลข: ${ownedIds}`, "success");
+        } else {
+            showNotification("ACCESS DENIED: กระเป๋านี้ไม่ได้ถือครองโฉนด (เบอร์ 1-333) สิทธิ์ถูกปฏิเสธ", "error");
+            appendLog(`ACCESS DENIED: กระเป๋า ${address.slice(0,6)}... ไม่พบโฉนดในระบบ`, "text-red-500 font-bold");
+            closeIdentityAuthModal();
+        }
+    } catch (err) {
+        console.error("Blockchain Query Error:", err);
+        showNotification("VALIDATION FAILED: เกิดข้อผิดพลาดในการดึงข้อมูลจาก Blockchain", "error");
+    } finally {
+        if (btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function processIdentityDnaInspectionOnChain() {
+    const tokenIdInput = document.getElementById('dnaVerifyTokenId');
+    if(!tokenIdInput) return;
+    const rawTokenId = tokenIdInput.value.trim();
+    const tokenId = validateTokenRange(rawTokenId);
+    if(!tokenId) return;
+
+    const terminalOut = document.getElementById('dnaAnalysisTerminalOut');
+    const labDisplay = document.getElementById('dnaLabDisplay');
+
+    const activeContract = secureContract || readOnlyContract;
+    if (!activeContract) {
+        if(terminalOut) terminalOut.textContent = "❌ OFFLINE: INITIALIZE RPC CONNECTION FIRST";
+        return;
+    }
+
+    try {
+        const currentOwner = await activeContract.ownerOf(ethers.BigNumber.from(tokenId));
+        if (!currentOwner || currentOwner === ethers.constants.AddressZero) {
+            if(terminalOut) terminalOut.textContent = "❌ FORENSICS EXCEPTION: NODE DOES NOT EXIST ON-CHAIN";
+            return;
+        }
+
+        const mappedNode = await autoMap(tokenId);
+        if (!mappedNode) {
+            if(terminalOut) terminalOut.textContent = "❌ FORENSICS EXCEPTION: AUTO-MAPPING INTERRUPTED";
+            return;
+        }
+
+        if (!mappedNode.isSanctified) {
+            if(terminalOut) terminalOut.textContent = `❌ NODE #${tokenId} HAS NOT ACHIEVED NOVA ASCENSION`;
+            if(labDisplay) labDisplay.style.display = 'none';
+            return;
+        }
+
+        if(terminalOut) terminalOut.style.display = 'none';
+        if(labDisplay) labDisplay.style.display = 'block';
+
+        const dnaTarget = document.getElementById('dnaTargetText');
+        if(dnaTarget) dnaTarget.textContent = mappedNode.dna.split("").join(" ");
+        
+        const metaDna = document.getElementById('metaRawDna');
+        if(metaDna) metaDna.textContent = mappedNode.dna;
+        
+        const metaHidden = document.getElementById('metaHiddenProperty');
+        if(metaHidden) metaHidden.textContent = mappedNode.hiddenProperty;
+
+        await loadDeedMetadata(tokenId);
+
+        appendLog(`On-chain Forensic analysis synchronized flawlessly via autoMap engine for Node #${tokenId}.`, "text-emerald-400");
+    } catch (err) {
+        if(terminalOut) terminalOut.textContent = "❌ BLOCKCHAIN QUERY FAILED: DEED MAY NOT EXIST";
+        appendLog(`Failed to extract on-chain DNA for Node #${tokenId}.`, "text-red-500");
+    }
+}
+
+async function loadDeedMetadata(tokenId) {
+    const mappedNode = await autoMap(tokenId);
+    if (!mappedNode?.rawMetadata?.attributes) return; 
+    const attrs = mappedNode.rawMetadata.attributes;
+    for(let i = 0; i < attrs.length; i++) {
+        const targetElement = document.getElementById(`propDisplay${i+1}`); 
+        if(targetElement && attrs[i]) targetElement.textContent = attrs[i].value;
+    }
+}
+
+function toggleButtonLoading(targetInput, isLoading) {
+    if (!targetInput) return null;
+    const btn = targetInput.currentTarget || targetInput;
+    if (!btn?.classList) return null;
+
+    if (isLoading) {
+        if(!btn.dataset.originalText) btn.dataset.originalText = btn.innerHTML;
+        btn.innerHTML = `<span class="inline-block animate-spin mr-1">⏳</span> DISPATCHING...`;
+        btn.disabled = true;
+        btn.classList.add('btn-processing');
+    } else {
+        if(btn.dataset.originalText) btn.innerHTML = btn.dataset.originalText;
+        btn.disabled = false;
+        btn.classList.remove('btn-processing');
+    }
+    return btn;
+}
+
+async function initReadOnlyRPC() {
+    const RPC_ENDPOINTS = [
+        'https://base-mainnet.g.alchemy.com/v2/XOBcrOR6Zzmrgjg9osZWR',
+        'https://mainnet.base.org',
+        'https://base.llamarpc.com'
+    ];
+
+    for (let i = 0; i < RPC_ENDPOINTS.length; i++) {
+        try {
+            const tempProvider = new ethers.providers.JsonRpcProvider(RPC_ENDPOINTS[i]);
+            await tempProvider.getBlockNumber();
+            readOnlyProvider = tempProvider;
+            readOnlyContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, readOnlyProvider);
+            const rpcType = i === 0 ? "Dedicated Alchemy RPC" : "Public Fallback RPC";
+            appendLog(`System connected via ${rpcType}. Operations optimized for production stability.`, "text-emerald-500");
+            syncContractStates();
+            return; 
+        } catch (err) {
+            appendLog(`RPC Node ${RPC_ENDPOINTS[i]} timeout/failed. Routing to next fallback...`, "text-yellow-500");
+        }
+    }
+    appendLog("CRITICAL: All Base RPC interconnect pipelines failed. Check network status.", "text-red-500");
+    showNotification("ไม่สามารถเชื่อมต่อเครือข่าย Base Mainnet ได้ในขณะนี้", "error");
+}
+
+function toggleCardFlip() {
+    const card = document.getElementById('sovereignFlipCard');
+    if (card) {
+        card.classList.toggle('flipped');
+        appendLog("Executed 180-degree physical flip over the inspection viewport canvas.", "text-blue-400");
+    }
+}
+
+function loadArchitectGateways() {
+    const l1 = localStorage.getItem('sov_gate_l1') || "https://www.linkedin.com/in/machiavellian-dark-cool-441976219";
+    const l2 = localStorage.getItem('sov_gate_l2') || "https://x.com/BungthongS45922";
+    const l3 = localStorage.getItem('sov_gate_l3') || "https://discord.gg/SM7vaDKB";
+    
+    const lnk1 = document.getElementById('linkSocial1'), lnk2 = document.getElementById('linkSocial2'), lnk3 = document.getElementById('linkSocial3');
+    if(lnk1) lnk1.href = l1; if(lnk2) lnk2.href = l2; if(lnk3) lnk3.href = l3;
+
+    const inp1 = document.getElementById('inputLink1'), inp2 = document.getElementById('inputLink2'), inp3 = document.getElementById('inputLink3');
+    if(inp1 && inp2 && inp3) { inp1.value = l1; inp2.value = l2; inp3.value = l3; }
+}
+
+function saveArchitectGateways(e) {
+    const btn = toggleButtonLoading(e, true);
+    setTimeout(() => {
+        localStorage.setItem('sov_gate_l1', document.getElementById('inputLink1')?.value.trim() || "");
+        localStorage.setItem('sov_gate_l2', document.getElementById('inputLink2')?.value.trim() || "");
+        localStorage.setItem('sov_gate_l3', document.getElementById('inputLink3')?.value.trim() || "");
+        loadArchitectGateways();
+        appendLog("Architect communication vectors re-aligned dynamically.", "text-orange-400 font-bold");
+        if (btn) toggleButtonLoading(btn, false);
+    }, 500);
+}
+
+async function connectWallet(e) {
+    const btn = toggleButtonLoading(e, true);
+    
+    if (typeof window.ethereum !== 'undefined') {
+        try {
+            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+            const account = accounts[0];
+            
+            provider = new ethers.providers.Web3Provider(window.ethereum);
+            signer = provider.getSigner();
+            secureContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+            
+            window.ethereum.removeAllListeners('accountsChanged');
+            window.ethereum.removeAllListeners('chainChanged');
+
+            window.ethereum.on('accountsChanged', async (accounts) => {
+                if (accounts.length === 0) {
+                    showNotification("SECURITY PROTOCOL: กระเป๋าถูกตัดการเชื่อมต่อ ระบบเข้าสู่โหมด Standby", "error");
+                    document.getElementById('btnConnect').textContent = "🔗 CONSECRATE SOVEREIGN LINK";
+                    const adminSector = document.getElementById('adminSector');
+                    if(adminSector) adminSector.classList.add('hidden');
+                    const robotPanel = document.getElementById('robotPanel');
+                    if(robotPanel) robotPanel.classList.add('hidden');
+                } else {
+                    appendLog("Identity vector shift detected. Re-authenticating wallet...", "text-yellow-400");
+                    const fakeEvent = { currentTarget: document.getElementById('btnConnect') };
+                    connectWallet(fakeEvent);
+                }
+            });
+
+            window.ethereum.on('chainChanged', (chainId) => {
+                if (chainId !== BASE_MAINNET_CHAIN_ID) {
+                    showNotification("SECURITY WARNING: ตรวจพบการเปลี่ยน Network กรุณากลับมาที่ Base Mainnet", "error");
+                }
+            });
+
+            const isAuthorizedUser = await checkHolding(account);
+            
+            let onChainArchitect = ethers.constants.AddressZero;
+            let onChainOwner = ethers.constants.AddressZero;
+            try {
+                onChainArchitect = await secureContract.architect();
+                onChainOwner = await secureContract.owner();
+            } catch (err) { console.warn("Unable to fetch owner/architect."); }
+
+            const isArchitect = (
+                (account && onChainArchitect && account.toLowerCase() === onChainArchitect.toLowerCase()) || 
+                (account && onChainOwner && account.toLowerCase() === onChainOwner.toLowerCase())
+            );
+
+            const statBase = document.getElementById('connStatusBase1');
+            if (!isAuthorizedUser && !isArchitect) {
+                appendLog(`GUEST CONNECTED: กระเป๋า ${account.slice(0,6)}... เชื่อมต่อสำเร็จในสถานะสิทธิ์จำนงมิ้นต์`, "text-slate-400 italic");
+                if(statBase) statBase.textContent = "⚪ Status: Sovereign Guest Connected";
+            } else {
+                if(statBase) statBase.textContent = "🟢 Web3 Wallet Sovereign Bound";
+                appendLog(`Identity credential successfully recognized over Base Mainnet: ${account}`, 'text-emerald-400');
+            }
+            
+            const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+            if (chainId !== BASE_MAINNET_CHAIN_ID) {
+                appendLog("Network anomaly identified. Swapping path to Base Mainnet...", "text-yellow-400");
+                try {
+                    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: BASE_MAINNET_CHAIN_ID }] });
+                } catch (switchError) {
+                    if (switchError.code === 4902) {
+                        await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [BASE_MAINNET_PARAMS] });
+                    } else { throw switchError; }
+                }
+            }
+
+            const connectBtn = document.getElementById('btnConnect');
+            if(connectBtn) {
+                connectBtn.textContent = '✅ ACCREDITED: ' + account.slice(0,6) + '...' + account.slice(-4);
+                connectBtn.dataset.originalText = connectBtn.innerHTML;
+            }
+
+            if (isArchitect) {
+                const adminSector = document.getElementById('adminSector');
+                if(adminSector) {
+                    adminSector.classList.remove('admin-locked', 'hidden', 'border-rose-950', 'shadow-[0_0_35px_rgba(0,0,0,0.9)]');
+                    adminSector.classList.add('admin-unlocked', 'border-yellow-600/50', 'shadow-[0_0_35px_rgba(234,179,8,0.15)]');
+                }
+                const robotPanel = document.getElementById('robotPanel');
+                if(robotPanel) {
+                    robotPanel.classList.remove('admin-locked', 'hidden', 'opacity-40', 'pointer-events-none', 'border-stone-900');
+                    robotPanel.classList.add('admin-unlocked', 'border-blue-600');
+                }
+                appendLog("Architect sovereign privileges validated from On-Chain logic. Control console unfurled.", "text-yellow-400 font-black");
+            } else {
+                const adminSector = document.getElementById('adminSector');
+                if(adminSector) {
+                    adminSector.classList.add('hidden', 'admin-locked', 'border-rose-950', 'shadow-[0_0_35px_rgba(0,0,0,0.9)]');
+                    adminSector.classList.remove('admin-unlocked', 'border-yellow-600/50', 'shadow-[0_0_35px_rgba(234,179,8,0.15)]');
+                }
+                const robotPanel = document.getElementById('robotPanel');
+                if(robotPanel) {
+                    robotPanel.classList.add('hidden', 'admin-locked', 'opacity-40', 'pointer-events-none', 'border-stone-900');
+                    robotPanel.classList.remove('admin-unlocked', 'border-blue-600');
+                }
+            }
+            
+            const bridgeStatus = document.getElementById('stagedBridgeStatus');
+            try {
+                if (!window.WebIrys) throw new Error("Irys Web SDK Bundle missing from runtime global space.");
+                
+                irys = new window.WebIrys({
+                    url: "https://mainnet.irys.xyz", 
+                    token: "ethereum",
+                    wallet: { provider: provider }
+                });
+                await irys.ready();
+                
+                appendLog(`Autonomous Irys permanent settlement bridge successfully engaged.`, "text-emerald-400 font-bold");
+                if(bridgeStatus) {
+                    bridgeStatus.textContent = "✅ IRYS PERMANENT BRIDGE ONLINE";
+                    bridgeStatus.className = "text-[10px] text-emerald-400 font-mono font-bold uppercase";
+                }
+            } catch (irysErr) {
+                appendLog(`Arweave Irys SDK system execution fault: ${irysErr.message}`, "text-red-500");
+                if(bridgeStatus) {
+                    bridgeStatus.textContent = "❌ BRIDGE ERROR";
+                    bridgeStatus.className = "text-[10px] text-red-500 font-mono font-bold uppercase";
+                }
+            }
+
+            syncContractStates();
+            setupRealTimeEvents(); 
+            
+        } catch (error) { 
+            appendLog(`Identity validation canceled or network anomaly encountered: ${error.message}`, 'text-red-500'); 
+            showNotification("การเชื่อมต่อกระเป๋าถูกปฏิเสธหรือล้มเหลว", "error");
+        } finally {
+            if (btn) toggleButtonLoading(btn, false);
+        }
+    } else { 
+        appendLog("Metamask or equivalent identity engine missing from runtime. Initialization suspended.", "text-red-500"); 
+        showNotification("กรุณาติดตั้ง MetaMask หรือ Web3 Wallet เพื่อใช้งานระบบ", "error");
+        if (btn) toggleButtonLoading(btn, false);
+    }
+}
+
+function setupRealTimeEvents() {
+    if (!secureContract) return;
+    secureContract.removeAllListeners();
+    
+    secureContract.on("ProposalCreated", () => {
+        appendLog("New structural directive disseminated to Council. Synchronizing indices...", "text-purple-400");
+        fetchAndDisplayProposals();
+    });
+    secureContract.on("ProposalExecuted", () => {
+        appendLog("Legislative financial directive ratified and capital released.", "text-emerald-400");
+        fetchAndDisplayProposals();
+        syncContractStates();
+    });
+    secureContract.on("ProposalQueued", (pId, executionTime) => {
+        appendLog(`Directive #${pId} committed to Timelock vault. Awaiting period completion.`, "text-yellow-500");
+        fetchAndDisplayProposals();
+    });
+    secureContract.on("SovereignForged", () => {
+        appendLog("A structural matrix element has been newly born into existence.", "text-yellow-400");
+        syncContractStates();
+        for (const key in GLOBAL_NODE_CACHE) delete GLOBAL_NODE_CACHE[key];
+    });
+    secureContract.on("SovereignSanctified", () => {
+        appendLog("A component matrix element has achieved high ascension (NOVA).", "text-blue-400");
+        syncContractStates();
+        for (const key in GLOBAL_NODE_CACHE) delete GLOBAL_NODE_CACHE[key];
+    });
+    
+    let transferTimeout;
+    secureContract.on("Transfer", () => {
+        clearTimeout(transferTimeout);
+        transferTimeout = setTimeout(() => syncContractStates(), 2000);
+    });
+
+    if (pollingInterval) clearInterval(pollingInterval);
+    pollingInterval = setInterval(() => syncContractStates(), 45000); 
+}
+
+async function syncContractStates() {
+    const activeContract = secureContract || readOnlyContract;
+    if (!activeContract) return;
+    
+    try {
+        const tStatus = await activeContract.treasuryStatus();
+        const rMint = await activeContract.mintPrice();
+        const rNova = await activeContract.novaFee();
+        
+        const updateText = (id, val) => {
+            const el = document.getElementById(id);
+            if(el) el.textContent = val;
+        };
+
+        updateText('lblMintPrice', ethers.utils.formatEther(rMint));
+        updateText('lblNovaFee', ethers.utils.formatEther(rNova));
+        updateText('displayReserve', `${ethers.utils.formatEther(tStatus[0])} ETH`);
+        updateText('displayCouncilPool', `${ethers.utils.formatEther(tStatus[1])} ETH`);
+        updateText('displaySupply', `${tStatus[2].toString()} / 333`);
+        updateText('lblHistoricalMint', tStatus[3].toString());
+        updateText('lblReservePerNFT', ethers.utils.formatEther(tStatus[4]));
+
+        fetchAndDisplayProposals();
+    } catch (err) { 
+        appendLog("Unable to query state properties from smart contract registry. Re-index recommended.", "text-red-500"); 
+    }
+}
+
+async function fetchAndDisplayProposals() {
+    if (isFetchingProposalsLock) return;
+    isFetchingProposalsLock = true;
+    try {
+        const board = document.getElementById("proposalBoard");
+        if (!board) return;
+
+        const activeContract = secureContract || readOnlyContract;
+        if (!activeContract) return;
+
+        const totalProposalsHex = await activeContract.proposalCount(); 
+        const totalProposals = totalProposalsHex.toNumber();
+
+        while (board.firstChild) {
+            board.removeChild(board.firstChild);
+        }
+
+        if (totalProposals === 0) {
+            const emptyState = document.createElement('div');
+            emptyState.className = "text-slate-600 text-[10px] italic p-2";
+            emptyState.textContent = "NO ACTIVE SOVEREIGN PROPOSALS";
+            board.appendChild(emptyState);
+            return;
+        }
+
+        let targetVotes = 199; 
+        try {
+            const quorumBigNum = await activeContract.ABSOLUTE_QUORUM();
+            if (quorumBigNum) targetVotes = quorumBigNum.toNumber();
+        } catch (quorumErr) {
+            console.warn("[GOVERNANCE] RPC Quorum fallback utilized:", quorumErr);
+        }
+
+        let proposalQueue = [];
+        let limit = Math.max(1, totalProposals - 9); 
+        for (let i = totalProposals; i >= limit; i--) proposalQueue.push(i);
+        
+        const fragment = document.createDocumentFragment();
+        const chunkSize = 5; 
+
+        for (let k = 0; k < proposalQueue.length; k += chunkSize) {
+            const chunk = proposalQueue.slice(k, k + chunkSize);
+            
+            const resolvedProps = await Promise.all(
+                chunk.map(id => 
+                    activeContract.proposals(id)
+                        .then(p => ({ id, p }))
+                        .catch(e => {
+                            console.error(`[LEDGER] Fault reading Proposal #${id}:`, e);
+                            return { id, p: null };
+                        })
+                )
+            );
+            
+            for (let res of resolvedProps) {
+                if (!res || !res.p) continue; 
+                
+                const i = res.id;
+                const prop = res.p;
+
+                const amountEth = ethers.utils.formatEther(prop.amount || 0);
+                const massVotes = prop.massVotes ? parseInt(prop.massVotes.toString(), 10) : 0;
+                const isExecuted = prop.executed || false;
+                const deadlineSeconds = prop.deadline ? prop.deadline.toNumber() : 0;
+                const deadlineDate = new Date(deadlineSeconds * 1000);
+                const isExpired = Date.now() > deadlineDate.getTime();
+                const passedQuorum = massVotes >= targetVotes;
+
+                const card = document.createElement('div');
+                card.className = "border border-slate-900 bg-slate-950/40 p-2 rounded font-mono text-[10px] space-y-1 hover:border-slate-800 transition-colors";
+
+                let badgeClass = "bg-slate-900 border-slate-700 text-slate-400";
+                let badgeText = "ACTIVE";
+
+                if (isExecuted) { badgeClass = "bg-emerald-950/80 border-emerald-500/30 text-emerald-400 font-bold"; badgeText = "EXECUTED"; }
+                else if (isExpired) { badgeClass = "bg-rose-950/80 border-rose-500/30 text-rose-400 font-bold"; badgeText = "EXPIRED"; }
+                else if (passedQuorum) { badgeClass = "bg-amber-950/80 border-amber-500/30 text-amber-400 font-bold animate-pulse"; badgeText = "PASSED"; }
+
+                const header = document.createElement('div');
+                header.className = "flex justify-between items-center border-b border-slate-900 pb-1";
+                
+                const idSpan = document.createElement('span'); 
+                idSpan.className = "text-slate-400 font-bold"; 
+                idSpan.textContent = `PROPOSAL #${i}`;
+                
+                const badgeSpan = document.createElement('span'); 
+                badgeSpan.className = `px-1 py-0.5 border rounded text-[9px] ${badgeClass}`; 
+                badgeSpan.textContent = badgeText;
+                
+                header.appendChild(idSpan); 
+                header.appendChild(badgeSpan);
+
+                const stats = document.createElement('div');
+                stats.className = "grid grid-cols-2 gap-1 text-[9px] text-slate-500";
+
+                const valDiv = document.createElement('div'); 
+                valDiv.textContent = `VAL: `;
+                const valSpan = document.createElement('span'); 
+                valSpan.className = "text-slate-300"; 
+                valSpan.textContent = `${amountEth} ETH`;
+                valDiv.appendChild(valSpan);
+
+                const voteDiv = document.createElement('div'); 
+                voteDiv.textContent = `VOTES: `;
+                const voteSpan = document.createElement('span'); 
+                voteSpan.className = "text-slate-300"; 
+                voteSpan.textContent = `${massVotes}/${targetVotes}`;
+                voteDiv.appendChild(voteSpan);
+
+                stats.appendChild(valDiv); 
+                stats.appendChild(voteDiv);
+
+                const footer = document.createElement('div');
+                footer.className = "text-[8px] text-slate-600 flex justify-between pt-0.5";
+                
+                const expSpan = document.createElement('span'); 
+                expSpan.textContent = `EXP: ${deadlineDate.toLocaleDateString()}`;
+                
+                footer.appendChild(expSpan);
+
+                card.appendChild(header); 
+                card.appendChild(stats); 
+                card.appendChild(footer);
+                
+                fragment.appendChild(card);
+            } 
+        } 
+        
+        if (fragment.children.length > 0) {
+            board.appendChild(fragment);
+        } else {
+            board.innerHTML = `<div class="text-slate-600 text-[10px] italic p-2">NO ACTIVE SOVEREIGN PROPOSALS</div>`;
+        }
+
+    } catch (globalErr) {
+        console.error("[CRITICAL] Governance Board Rendering Failed:", globalErr);
+    } finally {
+        isFetchingProposalsLock = false; 
+    }
+}
+
+async function executeQueueProposal(pId, e) {
+    if (!secureContract) { appendLog("Action suspended: Authenticate wallet signature first.", "text-red-500"); return; }
+    const btn = toggleButtonLoading(e, true);
+    try {
+        await secureContract.callStatic.queueProposal(pId);
+        const tx = await secureContract.queueProposal(pId);
+        await tx.wait();
+        fetchAndDisplayProposals();
+        appendLog(`Directive #${pId} successfully isolated within the timelock apparatus.`, "text-emerald-400");
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`Timelock staging protocol rejected: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function triggerExecuteProposal(pId, e) {
+    if (!secureContract) { appendLog("Action suspended: Authenticate wallet signature first.", "text-red-500"); return; }
+    const btn = toggleButtonLoading(e, true);
+    try {
+        await secureContract.callStatic.executeProposal(pId); 
+        const tx = await secureContract.executeProposal(pId);
+        await tx.wait();
+        appendLog(`Capital payload for Directive #${pId} discharged. Reserve balances reallocated.`, "text-emerald-400 font-bold");
+        syncContractStates(); 
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`Value release execution aborted by network logic: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+function openDeedUploadTrigger(tokenId, fieldType) {
+    activeTargetDeedUploadSlot = tokenId;
+    arweaveTargetFieldType = fieldType;
+    const targetLbl = document.getElementById('targetBridgeFieldLabel');
+    if (targetLbl) targetLbl.textContent = `TARGET ASPECT: NODE CORNER #${tokenId} [${fieldType.toUpperCase()}]`;
+    document.getElementById('deedActionFileUploader')?.click();
+}
+
+/* ============================================================
+   MOBILE-HARDENED IRYS UPLOAD SUBSYSTEM
+   - OS/Hardware detection + dynamic memory allocation
+   - Throttled progress tracking
+   - Auto-retry / network recovery
+   - iOS RAM-ceiling safe-guard
+   ============================================================ */
+
+// 1) OS & HARDWARE DETECTION ---------------------------------
+function detectUploadEnvironment() {
+    const ua = navigator.userAgent || "";
+    const platform = navigator.platform || "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) ||
+        // iPadOS 13+ masquerades as Mac; disambiguate via touch points.
+        (platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const isMobile = isIOS || isAndroid || /Mobi|Mobile/i.test(ua);
+    // deviceMemory (GB) is only exposed on Chromium; treat undefined as unknown.
+    const deviceMemory = navigator.deviceMemory || (isMobile ? 2 : 8);
+
+    // Dynamic allocation: shrink chunk + concurrency on memory-constrained mobile
+    // so the GC can reclaim freed chunk buffers before the next batch is staged.
+    let chunkSize, batchSize;
+    if (isIOS) {
+        // iOS Safari has the lowest per-tab RAM ceiling -> most conservative.
+        chunkSize = 2 * 1024 * 1024;   // 2MB
+        batchSize = 1;
+    } else if (isMobile || deviceMemory <= 4) {
+        chunkSize = 2 * 1024 * 1024;   // 2MB
+        batchSize = 2;
+    } else {
+        chunkSize = 5 * 1024 * 1024;   // 5MB desktop
+        batchSize = 3;
+    }
+    return { isIOS, isAndroid, isMobile, deviceMemory, chunkSize, batchSize };
+}
+
+// 2) THROTTLED PROGRESS TRACKING -----------------------------
+function createProgressController(totalBytes) {
+    const shell = document.getElementById('uploadProgressShell');
+    const fill = document.getElementById('uploadProgressFill');
+    const label = document.getElementById('uploadProgressLabel');
+    let lastPaint = 0;
+    let pct = 0;
+
+    function show() {
+        if (shell) shell.classList.remove('hidden');
+        paint(true);
+    }
+    function paint(force) {
+        const now = performance.now();
+        // Throttle DOM writes to ~400ms to minimize repaints / jank on mobile.
+        if (!force && now - lastPaint < 400) return;
+        lastPaint = now;
+        if (fill) fill.style.width = pct + '%';
+        if (label) label.textContent = pct + '%';
+        if (shell) shell.setAttribute('aria-valuenow', String(pct));
+    }
+    return {
+        show,
+        set(uploadedBytes) {
+            if (!totalBytes) return;
+            const next = Math.min(100, Math.round((uploadedBytes / totalBytes) * 100));
+            if (next !== pct) { pct = next; paint(false); }
+        },
+        complete() { pct = 100; paint(true); },
+        hide() {
+            if (shell) shell.classList.add('hidden');
+            if (fill) fill.style.width = '0%';
+            if (label) label.textContent = '0%';
+        }
+    };
+}
+
+// 3) AUTO-RETRY / NETWORK RECOVERY ---------------------------
+// chunkedUploader resumes from its internal cursor on a fresh uploadFile call,
+// so retrying the whole call recovers transient 4G/5G drops without re-sending
+// already-anchored chunks where the SDK supports it.
+async function uploadWithRetry(file, tags, env, progress, maxRetries = 4) {
+    let attempt = 0;
+    let lastErr;
+    while (attempt <= maxRetries) {
+        const uploader = irys.uploader.chunkedUploader;
+        try { if (typeof uploader.setChunkSize === 'function') uploader.setChunkSize(env.chunkSize); } catch (e) {}
+        try { if (typeof uploader.setBatchSize === 'function') uploader.setBatchSize(env.batchSize); } catch (e) {}
+
+        // chunkUpload fires per anchored chunk: { id, offset, size, totalUploaded }
+        const onChunk = (info) => {
+            try { progress.set(info && (info.totalUploaded ?? info.offset) || 0); } catch (e) {}
+        };
+        try { uploader.on && uploader.on('chunkUpload', onChunk); } catch (e) {}
+
+        try {
+            const response = await uploader.uploadFile(file, { chunkSize: env.chunkSize, tags });
+            progress.complete();
+            return response;
+        } catch (err) {
+            lastErr = err;
+            const msg = (err && err.message ? err.message : String(err)).toLowerCase();
+            const isUserAbort = msg.includes('declined') || msg.includes('rejected by user') || msg.includes('user denied');
+            // Do not retry deliberate user cancellation or hard RAM/fetch ceilings.
+            if (isUserAbort) throw err;
+            attempt++;
+            if (attempt > maxRetries) break;
+            const backoff = Math.min(8000, 800 * Math.pow(2, attempt - 1));
+            appendLog(`Network turbulence on chunk stream. Recovery attempt ${attempt}/${maxRetries} in ${Math.round(backoff/1000)}s...`, "text-amber-400");
+            await new Promise(r => setTimeout(r, backoff));
+        } finally {
+            try { uploader.off && uploader.off('chunkUpload', onChunk); } catch (e) {}
+        }
+    }
+    throw lastErr;
+}
+
+// 4) iOS SAFE-GUARD ------------------------------------------
+// iOS Safari aborts the tab when a single allocation approaches its RAM ceiling
+// (surfacing as a generic "fetch"/"load failed" error). Warn before we even begin.
+function evaluateIosSafeguard(env, file, isVideo) {
+    if (!env.isIOS) return { ok: true };
+    const IOS_VIDEO_SOFT_LIMIT = 150 * 1024 * 1024; // ~150MB practical safe ceiling on Safari
+    if (isVideo && file.size > IOS_VIDEO_SOFT_LIMIT) {
+        return {
+            ok: false,
+            message: `iOS Safari memory constraint: video payloads above ~150MB risk an out-of-memory tab crash. Please upload from a desktop browser, or compress the clip below 150MB.`
+        };
+    }
+    return { ok: true };
+}
+
+function isMemoryCeilingError(err) {
+    const m = (err && err.message ? err.message : String(err)).toLowerCase();
+    return m.includes('fetch') || m.includes('load failed') || m.includes('out of memory') ||
+           m.includes('allocation') || m.includes('quota');
+}
+
+async function processDeedUploadAssignment(event) {
+    const file = event.target.files[0];
+    if (!file || activeTargetDeedUploadSlot === null) return;
+    if (!irys) { 
+        showNotification("Operation suspended: Establish permanent settlement bridge path beforehand.", "error"); 
+        return; 
+    }
+    
+    let arUri = ""; 
+    const maxByteSize = 300 * 1024 * 1024; // 300 MB Constraints
+    if (file.size > maxByteSize) {
+        appendLog(`Payload rejected: ${file.name} exceeds explicit 300 MB maximum constraints.`, "text-red-500 font-bold");
+        showNotification("Structural exception: Upload payload sizes are strictly confined below the 300 MB threshold.", "error");
+        event.target.value = "";
+        return;
+    }
+
+    let userIntentType = 'image';
+    if (arweaveTargetFieldType === 'front') {
+        const frontSelection = document.querySelector('input[name="frontType"]:checked');
+        if (frontSelection) userIntentType = frontSelection.value;
+    } else if (arweaveTargetFieldType === 'back') {
+        const backSelection = document.querySelector('input[name="backType"]:checked');
+        if (backSelection) userIntentType = backSelection.value;
+    } else if (arweaveTargetFieldType === 'video') {
+        userIntentType = 'video';
+    }
+
+    const isActuallyVideo = file.type.startsWith('video/');
+    if ((userIntentType === 'video' && !isActuallyVideo) || (userIntentType === 'image' && isActuallyVideo)) {
+        appendLog("SECURITY ALERT: โหมดที่เลือก (IMG/VID) ขัดแย้งกับประเภทไฟล์ที่อัปโหลด", "text-red-500 font-bold");
+        showNotification("EXCEPTION: กรุณาอัปโหลดไฟล์ให้ตรงกับโหมดตัวเลือกบนแท่นอัปโหลด", "error");
+        event.target.value = "";
+        return;
+    }
+
+    if (userIntentType === 'video') {
+        const videoDataUrl = URL.createObjectURL(file);
+        const videoHelper = document.createElement('video');
+        videoHelper.preload = 'metadata';
+        videoHelper.src = videoDataUrl;
+        
+        const isValidDuration = await Promise.race([
+            new Promise((resolve) => {
+                videoHelper.onloadedmetadata = function() { resolve(videoHelper.duration <= 60.5); };
+                videoHelper.onerror = function() { resolve(false); };
+            }),
+            new Promise((resolve) => setTimeout(() => { resolve(false); }, 8000))
+        ]).finally(() => {
+            videoHelper.src = "";
+            videoHelper.load();
+            URL.revokeObjectURL(videoDataUrl); 
+        });
+
+        if (!isValidDuration) {
+            appendLog(`Payload rejected: Portrait chronograph loop spans longer than 60 seconds.`, "text-red-500 font-bold");
+            showNotification("Structural exception: Personal vertical branding chronographs must resolve under a 60-second limit.", "error");
+            event.target.value = "";
+            return;
+        }
+    }
+
+    // Detect runtime environment + apply iOS RAM safe-guard BEFORE any heavy work.
+    const env = detectUploadEnvironment();
+    const guard = evaluateIosSafeguard(env, file, userIntentType === 'video' || isActuallyVideo);
+    if (!guard.ok) {
+        appendLog(`Payload blocked by iOS safe-guard: ${guard.message}`, "text-red-500 font-bold");
+        showNotification(guard.message, "error");
+        event.target.value = "";
+        return;
+    }
+
+    const statusBox = document.getElementById('stagedBridgeStatus');
+    const progress = createProgressController(file.size);
+    appendLog(`Committing source file ${file.name} via Adaptive Chunking Protocol (${(env.chunkSize/1048576)}MB chunks, batch ${env.batchSize}${env.isMobile ? ', mobile-tuned' : ''}) to Arweave...`, "text-blue-400");
+    if(statusBox) {
+        statusBox.textContent = `NODE #${activeTargetDeedUploadSlot}: MEASURING SETTLEMENT FEES...`;
+        statusBox.className = "text-[10px] text-yellow-500 font-mono font-bold uppercase animate-pulse";
+    }
+
+    try {
+        const price = await irys.getPrice(file.size);
+        const loadedBalance = await irys.getLoadedBalance();
+
+        if (loadedBalance.isLessThan(price)) {
+            const diff = price.minus(loadedBalance);
+            const diffWithBuffer = diff.multipliedBy(1.15).integerValue(); 
+            
+            const diffString = diffWithBuffer.toString();
+            const costInEth = ethers.utils.formatEther(diffString);
+            
+            const isConfirmed = await requestFundConfirmation(costInEth);
+            if (!isConfirmed) {
+                throw new Error("User declined the transaction funding protocol.");
+            }
+            try {
+                await irys.fund(diffWithBuffer);
+            } catch (fundErr) {
+                throw new Error("Funding initialization rejected or failed by network gas limit.");
+            }
+        }
+
+        if(statusBox) statusBox.textContent = `NODE #${activeTargetDeedUploadSlot}: STREAMING PAYLOAD VIA CHUNKS...`;
+        progress.show();
+
+        const tags = [{ name: "Content-Type", value: file.type }];
+
+        // Adaptive chunking + per-chunk progress + auto-retry network recovery.
+        const response = await uploadWithRetry(file, tags, env, progress);
+
+        arUri = `ar://${response.data.id}`;
+        
+        appendLog(`Payload anchored permanently. TXID Identifier: ${response.data.id}`, "text-emerald-400 font-bold");
+        if(statusBox) {
+            statusBox.textContent = `NODE #${activeTargetDeedUploadSlot}: PERMANENTLY ONLINE`;
+            statusBox.className = "text-[10px] text-emerald-400 font-mono font-bold uppercase";
+        }
+        
+        const card = document.getElementById('sovereignFlipCard');
+        if (arweaveTargetFieldType === 'front') {
+            const elF = document.getElementById('forgeFrontUri'); if(elF) elF.value = arUri;
+            const elT = document.getElementById('novaTokenId'); if(elT) elT.value = activeTargetDeedUploadSlot;
+            renderToViewport('previewFrontContainer', arUri, "", userIntentType);
+            currentLoadedMediaData.front = arUri;
+            currentLoadedMediaData.frontType = userIntentType;
+            if (card) card.classList.remove('flipped');
+        } else if (arweaveTargetFieldType === 'video') {
+            const elV = document.getElementById('novaVideoUri'); if(elV) elV.value = arUri;
+            const elT = document.getElementById('novaTokenId'); if(elT) elT.value = activeTargetDeedUploadSlot;
+            renderToViewport('previewFrontContainer', arUri, "", "video");
+            currentLoadedMediaData.video = arUri;
+            if (card) card.classList.remove('flipped');
+        } else if (arweaveTargetFieldType === 'back') {
+            const elB = document.getElementById('forgeBackUri'); if(elB) elB.value = arUri;
+            renderToViewport('previewBackContainer', arUri, "", userIntentType);
+            currentLoadedMediaData.back = arUri;
+            currentLoadedMediaData.backType = userIntentType;
+            if (card) card.classList.add('flipped');
+        }
+        
+        progress.complete();
+        showNotification(`Upload Success: ไฟล์ถูกบันทึกลง Arweave ด้วยระบบ Adaptive Chunking (${(env.chunkSize/1048576)}MB)`, "success");
+    } catch (err) {
+        appendLog(`Irys permanent transmission process faulted or canceled: ${err.message}`, "text-red-500");
+        if(statusBox) {
+            statusBox.textContent = `NODE #${activeTargetDeedUploadSlot}: STREAM BROKEN`;
+            statusBox.className = "text-[10px] text-red-500 font-mono font-bold uppercase";
+        }
+        // Distinguish a RAM-ceiling crash (esp. iOS) from a normal cancellation.
+        if (isMemoryCeilingError(err)) {
+            const advice = env.isIOS
+                ? "iOS Safari ran out of memory for this payload. Please use a desktop browser or reduce the file size."
+                : "The browser ran out of memory mid-stream. Try a smaller file or a desktop browser.";
+            appendLog(`Memory-ceiling failure detected: ${advice}`, "text-red-500 font-bold");
+            showNotification(advice, "error");
+        } else {
+            showNotification(`System Notification: ธุรกรรมการอัปโหลดหรือจ่ายค่าแก๊สถูกยกเลิก`, "error");
+        }
+    } finally {
+        progress.hide();
+        event.target.value = "";
+    }
+}
+
+async function buildAndUploadMetadata(e) {
+    if (!irys) { 
+        showNotification("Operation suspended: Establish permanent settlement bridge path beforehand.", "error"); 
+        return; 
+    }
+    const btn = toggleButtonLoading(e, true);
+    try {
+        const rootNameInput = document.getElementById('propName');
+        const rootName = (rootNameInput && rootNameInput.value.trim() !== "") 
+                         ? rootNameInput.value.trim() 
+                         : "THE IMPERIAL SOVEREIGNTY DEED";
+
+        const dynamicAttributes = []; 
+
+        for (let i = 1; i <= 7; i++) {
+            const keyInput = document.getElementById(`propKey${i}`);
+            const valInput = document.getElementById(`prop${i}`);
+            const rawKey = keyInput ? keyInput.value.trim() : "";
+            const rawVal = valInput ? valInput.value.trim() : "";
+            
+            const key = validateSovereignInput(rawKey);
+            const val = validateSovereignInput(rawVal);
+
+            if (key !== "" && val !== "") {
+                dynamicAttributes.push({ trait_type: key, value: val });
+            }
+        }
+
+        const frontUri = document.getElementById('forgeFrontUri')?.value.trim() || (currentLoadedMediaData.front || "");
+        const backUri = document.getElementById('forgeBackUri')?.value.trim() || (currentLoadedMediaData.back || "");
+        const videoUri = document.getElementById('novaVideoUri')?.value.trim() || (currentLoadedMediaData.video || "");
+        
+        const frontTypeElement = document.querySelector('input[name="frontType"]:checked');
+        const backTypeElement = document.querySelector('input[name="backType"]:checked');
+        
+        const frontType = frontTypeElement ? frontTypeElement.value : "image";
+        const backType = backTypeElement ? backTypeElement.value : "image";
+
+        const metadata = {
+            name: rootName,
+            description: "IMPERIAL SOVEREIGN ARCHITECTURE - Absolute Immutable Autarkic Identity Manifest",
+            attributes: dynamicAttributes
+        };
+
+        if (frontUri) {
+            if (frontType === "video") {
+                metadata.animation_url = frontUri;
+                metadata.image = frontUri; // FIX: Fallback Image to standard compliant
+            } else {
+                metadata.image = frontUri;
+            }
+        }
+
+        if (backUri) {
+            metadata.properties = {
+                reverse_deed: {
+                    type: backType,
+                    uri: backUri,
+                    unlocked: true
+                }
+            };
+        }
+
+        if (videoUri) {
+            metadata.animation_url = videoUri;
+        }
+
+        const dataToUpload = JSON.stringify(metadata);
+        const tags = [{ name: "Content-Type", value: "application/json" }];
+        
+        const statusBox = document.getElementById('stagedBridgeStatus');
+        if(statusBox) {
+            statusBox.textContent = `SEALING ARCHITECT'S MANIFEST UNTO THE LEDGER...`;
+            statusBox.className = "text-[10px] text-yellow-500 font-mono font-bold uppercase animate-pulse";
+        }
+        
+        appendLog(`Dynamic metadata strictly formatted for OpenSea compatibility. Sealing payload...`, "text-yellow-400");
+        
+        const receipt = await irys.upload(dataToUpload, { tags });
+        const arUri = `ar://${receipt.id}`;
+        
+        appendLog(`Metadata completely sealed. Mapping pathway straight to NOVA protocol input (URI: ${arUri})`, "text-emerald-400 font-bold");
+        if(statusBox) {
+            statusBox.textContent = `METADATA SCHEMATIC ONLINE`;
+            statusBox.className = "text-[10px] text-emerald-400 font-mono font-bold uppercase";
+        }
+        
+        const hiddenInput = document.getElementById('novaHiddenInput');
+        if(hiddenInput) {
+            hiddenInput.value = arUri;
+            hiddenInput.classList.add('border-emerald-500', 'bg-emerald-900/20');
+            setTimeout(() => hiddenInput.classList.remove('border-emerald-500', 'bg-emerald-900/20'), 2500);
+        }
+    } catch(err) {
+        appendLog(`Metadata compilation aborted: ${err.message}`, "text-red-500");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function executeSetParams(e) {
+    if (!secureContract) { showNotification("Action suspended: Authenticate wallet signature first.", "error"); return; }
+    const mint = document.getElementById('inputAdminMint')?.value.trim();
+    const nova = document.getElementById('inputAdminNova')?.value.trim();
+    if(!mint || !nova) return;
+    const btn = toggleButtonLoading(e, true);
+    try {
+        await secureContract.callStatic.setParams(ethers.utils.parseEther(mint), ethers.utils.parseEther(nova));
+        const tx = await secureContract.setParams(ethers.utils.parseEther(mint), ethers.utils.parseEther(nova));
+        await tx.wait(); syncContractStates();
+        appendLog("Economic parameters updated successfully (setParams ratified).", "text-emerald-400");
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`Cryptographic consensus transaction rejected: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function executeSetBaseUri(e) {
+    if (!secureContract) { showNotification("Action suspended: Authenticate wallet signature first.", "error"); return; }
+    const uri = document.getElementById('inputBaseUri')?.value.trim();
+    if(!uri) return;
+    const btn = toggleButtonLoading(e, true);
+    try {
+        await secureContract.callStatic.setBaseURI(uri);
+        const tx = await secureContract.setBaseURI(uri);
+        await tx.wait();
+        appendLog("Global root system reference string amended successfully.", "text-emerald-400");
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`Dispatched base URI modification sequence failed: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function executeExtractWETHRoyalty(e) {
+    if (!secureContract) { showNotification("Action suspended: Authenticate wallet signature first.", "error"); return; }
+    const btn = toggleButtonLoading(e, true);
+    try {
+        await secureContract.callStatic.extractWETHRoyalty(); 
+        const tx = await secureContract.extractWETHRoyalty();
+        await tx.wait();
+        syncContractStates();
+        appendLog("WETH Royalty successfully extracted from the structural vault.", "text-emerald-400 font-bold");
+        showNotification("สกัดค่าธรรมเนียมสภาสูงสำเร็จแล้ว", "success");
+    } catch (err) {
+        const errorName = decodeContractError(err);
+        appendLog(`Extraction sequence failed: ${errorName}`, "text-red-500");
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function executeContractPause(status, e) {
+    if (!secureContract) return;
+    const btn = toggleButtonLoading(e, true);
+    try {
+        status ? await secureContract.callStatic.pause() : await secureContract.callStatic.unpause(); 
+        const tx = status ? await secureContract.pause() : await secureContract.unpause();
+        await tx.wait(); 
+        appendLog(status ? "Global circuit break triggered (SYSTEM ENFORCED PAUSED)." : "Global functionality restored (SYSTEM UNPAUSED REINSTATED).", "text-emerald-400");
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`State modification parameters rejected by runtime logic: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function executeCreateProposal(e) {
+    if (!secureContract || !signer) { showNotification("Action suspended: Sovereign council credentials needed.", "error"); return; }
+
+    try {
+        const userAddress = await signer.getAddress();
+        const userTokens = await secureContract.walletOfOwner(userAddress);
+        const primarchNodes = [1,2,3,4,5,6,7,8,9,10,50,100];
+        
+        const hasPrimarchRights = userTokens.some(token => {
+            try { return primarchNodes.includes(ethers.BigNumber.from(token).toNumber()); } 
+            catch(e) { return false; }
+        });
+
+        if (!hasPrimarchRights) {
+            appendLog("ACCESS DENIED: Proposal rights restricted strictly to the 12 Golden Sovereign Council members.", "text-red-500 font-bold");
+            showNotification("ACCESS DENIED: สิทธิ์การตั้งวาระ (Proposal) ถูกจำกัดเฉพาะ Golden Sovereign Council 12 ท่าน (Node 1-10, 50, 100) เท่านั้น", "error");
+            return;
+        }
+    } catch (authErr) {
+        showNotification("System Warning: ล้มเหลวในการตรวจสอบสิทธิสภาพบุคคลบนเครือข่าย", "error");
+        return;
+    }
+
+    const rawAmount = document.getElementById('propAmountInput')?.value.trim();
+    const target = document.getElementById('propTargetInput')?.value.trim();
+    const rawDuration = document.getElementById('propDurationInput')?.value.trim();
+
+    if(!rawAmount || !target || !rawDuration || isNaN(rawAmount) || isNaN(rawDuration)) {
+        showNotification("Legislation formatting incomplete. Verify data accuracy inputs.", "error");
+        return;
+    }
+    
+    const daysInt = parseInt(rawDuration, 10);
+    if (daysInt.toString() !== rawDuration || daysInt < 1 || daysInt > 30) {
+        showNotification("Legislation constraint violation: Duration must be an absolute integer between 1 and 30 days.", "error");
+        return;
+    }
+    
+    const btn = toggleButtonLoading(e, true);
+    try {
+        const amount = ethers.utils.parseEther(rawAmount);
+        const durationSeconds = ethers.BigNumber.from(daysInt).mul(86400); 
+        
+        await secureContract.callStatic.createProposal(amount, target, durationSeconds); 
+        const tx = await secureContract.createProposal(amount, target, durationSeconds);
+        await tx.wait(); 
+        syncContractStates();
+        appendLog("Executive financial directive introduced to the chamber for voting weight collection.", "text-emerald-400 font-bold");
+        
+        const inpAmount = document.getElementById('propAmountInput'); if(inpAmount) inpAmount.value = '';
+        const inpTarget = document.getElementById('propTargetInput'); if(inpTarget) inpTarget.value = '';
+        const inpDuration = document.getElementById('propDurationInput'); if(inpDuration) inpDuration.value = '';
+    } catch(err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`Legislative submission discarded by contract logic: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function executeCastVote(btn) {
+    if (!secureContract) { showNotification("Action suspended: Authenticate wallet signature first.", "error"); return; }
+    const rawPropId = document.getElementById('voteProposalId')?.value.trim();
+    const rawTokenId = document.getElementById('voteTokenId')?.value.trim();
+    const tokenId = validateTokenRange(rawTokenId);
+    if (!rawPropId || !tokenId) return;
+    
+    const loadingBtn = toggleButtonLoading(btn, true);
+    try {
+        const propId = ethers.BigNumber.from(rawPropId);
+        const tokenIdBn = ethers.BigNumber.from(tokenId);
+        
+        await secureContract.callStatic.castVote(propId, tokenIdBn); 
+        const tx = await secureContract.castVote(propId, tokenIdBn);
+        await tx.wait(); 
+        syncContractStates();
+        appendLog(`Matrix key node #${tokenId} has signed ratification code for Directive #${rawPropId}.`, "text-emerald-400 font-bold");
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`Sovereign endorsement allocation failed or double-signature detected: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(loadingBtn) toggleButtonLoading(loadingBtn, false);
+    }
+}
+
+async function triggerForge(type, e) {
+    if (!secureContract) { 
+        showNotification("Action suspended: Authenticate wallet signature first.", "error"); 
+        return; 
+    }
+    
+    const rawId = document.getElementById('novaTokenId')?.value.trim();
+    const tokenId = validateTokenRange(rawId);
+    if (!tokenId) {
+        showNotification("STRUCTURAL EXCEPTION: Valid Token ID specification required.", "error");
+        return;
+    }
+
+    // [CRITICAL FETCH]: Instantly retrieve the pre-embedded front-end JSON URI from the architect
+    const existingFrontUri = document.getElementById('forgeFrontUri')?.value.trim();
+    if (!existingFrontUri) {
+        showNotification("METADATA EXCEPTION: Architect front-end URI missing from system.", "error");
+        return;
+    }
+
+    // 1. Instantly trigger file selector for the back-end media
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*,video/*';
+
+    fileInput.onchange = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        // 2. [PRE-FLIGHT CONFIRMATION]: Safeguard barrier to eliminate accidental gas expenditures
+        const isConfirmed = confirm(`Are you sure you want to forge using "${file.name}" as the back-end media?\n\n(Confirmation triggers permanent Arweave upload and direct blockchain settlement.)`);
+        if (!isConfirmed) {
+            fileInput.value = ""; // Flush file cache if aborted
+            return;
+        }
+
+        const btn = toggleButtonLoading(e, true);
+        try {
+            if (!irys) throw new Error("Irys SDK Bridge is offline. Establish wallet connection first.");
+
+            // 3. Single-pass permanent ingestion into Arweave
+            appendLog(`Inscribing back-end media onto permanent Arweave storage...`, "text-blue-400");
+            const env = detectUploadEnvironment();
+            const tags = [{ name: "Content-Type", value: file.type }];
+            const response = await uploadWithRetry(file, tags, env);
+            const backMediaUri = `ar://${response.data.id}`;
+
+            appendLog(`Back-end media successfully anchored: ${backMediaUri}`, "text-emerald-400 font-bold");
+            
+            // Mirror state to UI layer
+            const backUriField = document.getElementById('forgeBackUri');
+            if (backUriField) backUriField.value = backMediaUri;
+
+            // 4. One-Shot Dual-Identity Settlement on Smart Contract
+            appendLog(`Initiating sovereign transaction on Smart Contract (${type})...`, "text-yellow-400");
+            const val = await secureContract.mintPrice();
+            const tokenIdBn = ethers.BigNumber.from(tokenId);
+
+            let tx;
+            if (type === 'REBIRTH') {
+                await secureContract.callStatic.SOVEREIGN_REBIRTH(tokenIdBn, existingFrontUri, backMediaUri, { value: val });
+                tx = await secureContract.SOVEREIGN_REBIRTH(tokenIdBn, existingFrontUri, backMediaUri, { value: val });
+            } else {
+                await secureContract.callStatic.SOVEREIGN_REMINT(tokenIdBn, existingFrontUri, backMediaUri, { value: val });
+                tx = await secureContract.SOVEREIGN_REMINT(tokenIdBn, existingFrontUri, backMediaUri, { value: val });
+            }
+
+            await tx.wait();
+            syncContractStates();
+            
+            appendLog(`Sovereign ${type} executed flawlessly on-chain.`, "text-emerald-400 font-bold");
+            showNotification("Forging complete. Dual-identity anchored to the blockchain.", "success");
+
+        } catch (err) {
+            appendLog(`Execution aborted: ${err.message}`, "text-red-500");
+            showNotification("Transaction failed. Check console/logs for details.", "error");
+        } finally {
+            if (btn) toggleButtonLoading(btn, false);
+            fileInput.value = ""; // Flush state
+        }
+    };
+
+    fileInput.click();
+}
+
+// --- THE SOVEREIGN NOVA MODAL CONTROLLERS ---
+function openNovaWarn() {
+    const modal = document.getElementById('novaWarnModal');
+    if (modal) {
+        modal.classList.remove('hidden');
+        const ackCheckbox = document.getElementById('novaAck');
+        if (ackCheckbox) ackCheckbox.checked = false; // รีเซ็ตทุกครั้งที่เปิด
+    }
+}
+
+function closeNovaWarn(isConfirmed) {
+    const modal = document.getElementById('novaWarnModal');
+    if (modal) modal.classList.add('hidden');
+
+    if (isConfirmed) {
+        const ackCheckbox = document.getElementById('novaAck');
+        if (ackCheckbox && !ackCheckbox.checked) {
+            showNotification("EXCEPTION: คุณต้องติ๊กยอมรับเงื่อนไขความเสี่ยงก่อนดำเนินการ", "error");
+            return;
+        }
+        // ยิงคำสั่งไปที่เครื่องยนต์หลัก
+        const fakeEvent = { currentTarget: document.getElementById('novaConfirmBtn') };
+        triggerIdentityNova(fakeEvent);
+    }
+}
+
+async function triggerIdentityNova(e) {
+    if (!secureContract || !signer) { 
+        showNotification("Action suspended: Authenticate wallet signature first to invoke the NOVA process.", "error"); 
+        return; 
+    }
+
+    const userAddress = await signer.getAddress();
+    let onChainArchitect = ethers.constants.AddressZero;
+    let onChainOwner = ethers.constants.AddressZero;
+    try {
+        onChainArchitect = await secureContract.architect();
+        onChainOwner = await secureContract.owner();
+    } catch (e) {}
+
+    const isOwnerOrArchitect = (
+        userAddress.toLowerCase() === onChainArchitect.toLowerCase() ||
+        userAddress.toLowerCase() === onChainOwner.toLowerCase()
+    );
+    const isHolder = await checkHolding(userAddress);
+    
+    if(!isOwnerOrArchitect && !isHolder) {
+        showNotification("SECURITY ENFORCEMENT: Unauthorized execution path.", "error");
+        return;
+    }
+
+    const rawId = document.getElementById('novaTokenId')?.value.trim();
+    const tokenId = validateTokenRange(rawId);
+    if(!tokenId) return;
+
+    const id = ethers.BigNumber.from(tokenId);
+    const dna = document.getElementById('novaDnaInput')?.value.trim() || "";
+    const video = document.getElementById('novaVideoUri')?.value.trim() || "";
+    const hidden = document.getElementById('novaHiddenInput')?.value.trim() || "";
+    
+    const isDnaValid = isValidSovereignInput(dna);
+    const isHiddenValid = isValidSovereignInput(hidden);
+    
+    if (!isDnaValid || !isHiddenValid) {
+        appendLog("SECURITY ALERT: ตรวจพบโครงสร้าง DNA ปนเปื้อนโค้ดอันตราย พิธีกรรม NOVA ถูกระงับ", "text-red-500 font-bold");
+        showNotification("ACCESS DENIED: โครงสร้างข้อมูลอัตลักษณ์ปนเปื้อน ไม่อนุญาตให้ฝังคำสั่งคอมพิวเตอร์ลงบน Blockchain", "error");
+        return;
+    }
+    
+    const btn = toggleButtonLoading(e, true);
+    try {
+        const fee = await secureContract.novaFee();
+        
+        await secureContract.callStatic.THE_SOVEREIGN_NOVA(id, dna, video, hidden, { value: fee });
+        
+        const tx = await secureContract.THE_SOVEREIGN_NOVA(id, dna, video, hidden, { value: fee });
+        await tx.wait(); 
+        syncContractStates();
+        delete GLOBAL_NODE_CACHE[id.toString()];
+        auditTokenFromLedger(tokenId);
+        appendLog(`THE SOVEREIGN NOVA: High ascension ritual over node element #${tokenId} integrated permanently into on-chain forensics!`, "text-blue-400 font-bold");
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`High ascension sacrament collapsed at node runtime: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function executeUpdateIdentity(e) {
+    if (!secureContract || !signer) { 
+        showNotification("Action suspended: Authenticate wallet signature first.", "error"); 
+        return; 
+    }
+
+    const userAddress = await signer.getAddress();
+    let onChainArchitect = ethers.constants.AddressZero;
+    let onChainOwner = ethers.constants.AddressZero;
+    try {
+        onChainArchitect = await secureContract.architect();
+        onChainOwner = await secureContract.owner();
+    } catch (e) {}
+
+    const isOwnerOrArchitect = (
+        userAddress.toLowerCase() === onChainArchitect.toLowerCase() ||
+        userAddress.toLowerCase() === onChainOwner.toLowerCase()
+    );
+    const isHolder = await checkHolding(userAddress);
+    
+    if(!isOwnerOrArchitect && !isHolder) {
+        showNotification("SECURITY ENFORCEMENT: Unauthorized execution path.", "error");
+        return;
+    }
+
+    const rawId = document.getElementById('novaTokenId')?.value.trim();
+    const tokenId = validateTokenRange(rawId);
+    if(!tokenId) return;
+    
+    const frontUri = document.getElementById('forgeFrontUri')?.value.trim() || currentLoadedMediaData.front;
+    const backUri = document.getElementById('forgeBackUri')?.value.trim() || currentLoadedMediaData.back;
+    const videoUri = document.getElementById('novaVideoUri')?.value.trim() || currentLoadedMediaData.video;
+    
+    const btn = toggleButtonLoading(e, true);
+    try {
+        await secureContract.callStatic.updateIdentity(tokenId, frontUri, backUri, videoUri); 
+        const tx = await secureContract.updateIdentity(tokenId, frontUri, backUri, videoUri);
+        await tx.wait();
+        syncContractStates();
+        delete GLOBAL_NODE_CACHE[tokenId.toString()];
+        auditTokenFromLedger(tokenId);
+        appendLog(`Exempt payload reference alterations applied successfully over node element #${tokenId}.`, "text-emerald-400");
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`Alteration denied: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function executeClaimReward(e) {
+    if (!secureContract) { showNotification("Action suspended: Authenticate wallet signature first.", "error"); return; }
+    const rawId = document.getElementById('settleTokenId')?.value.trim();
+    const tokenId = validateTokenRange(rawId);
+    if(!tokenId) return;
+    
+    const btn = toggleButtonLoading(e, true);
+    try {
+        await secureContract.callStatic.claimReward(ethers.BigNumber.from(tokenId)); 
+        const tx = await secureContract.claimReward(ethers.BigNumber.from(tokenId));
+        await tx.wait(); 
+        syncContractStates();
+        appendLog(`Node key element #${tokenId} successfully liquidated accumulated premium rewards from council pool.`, "text-emerald-400 font-bold");
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`Dividend settlement sequence rejected: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+async function executeSovereignSupport(e) {
+    if (!secureContract) { showNotification("Action suspended: Authenticate wallet signature first.", "error"); return; }
+    const rawId = document.getElementById('settleTokenId')?.value.trim();
+    const tokenId = validateTokenRange(rawId);
+    if(!tokenId) return;
+    const confirmBurn = confirm("CRITICAL WARNING: You are about to permanently destroy this Asset Node to reclaim liquidity. This action CANNOT be undone. Are you absolutely sure?");
+    if(!confirmBurn) return;
+    
+    const btn = toggleButtonLoading(e, true);
+    try {
+        await secureContract.callStatic.sovereignSupport(ethers.BigNumber.from(tokenId)); 
+        const tx = await secureContract.sovereignSupport(ethers.BigNumber.from(tokenId));
+        await tx.wait(); 
+        syncContractStates();
+        appendLog(`Sovereign Ultimatum protocol deployed: Node element #${tokenId} completely incinerated. Allocated macro liquid capital repatriated to key holder.`, "text-red-400 font-bold");
+    } catch (err) { 
+        const errorName = decodeContractError(err);
+        appendLog(`Immolation process suspended by consensus rules: ${errorName}`, "text-red-500"); 
+        showNotification(`System Enforcement: ${errorName}`, "error");
+    } finally {
+        if(btn) toggleButtonLoading(btn, false);
+    }
+}
+
+function guessMediaType(uri) {
+    if (!uri) return 'image';
+    if (uri.match(/\.(mp4|webm|mov|avi|m4v)$/i)) return 'video';
+    return 'image';
+}
+
+async function renderToViewport(containerId, path, defaultText, explicitMediaType = null) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    if (container.dataset.blobUrl) {
+        URL.revokeObjectURL(container.dataset.blobUrl);
+        delete container.dataset.blobUrl;
+    }
+    if (container._abortController) {
+        container._abortController.abort();
+    }
+
+    const controller = new AbortController();
+    container._abortController = controller;
+
+    if (!path || path.trim() === "" || path === "undefined" || path === "null") {
+        const span = document.createElement('span');
+        span.className = "text-[8px] font-mono text-slate-500 text-center uppercase italic break-all p-1 block w-full h-full flex items-center justify-center";
+        span.textContent = defaultText || "UNALLOCATED STRUCTURAL SPACE";
+        container.innerHTML = "";
+        container.appendChild(span);
+        return;
+    }
+
+    const loadSpan = document.createElement('span');
+    loadSpan.className = "text-[8px] font-mono text-yellow-500 animate-pulse flex items-center justify-center h-full w-full absolute top-0 left-0 bg-black/50 z-20";
+    loadSpan.textContent = "⚡️ SYNCHRONIZING ARTIFACT...";
+    container.appendChild(loadSpan);
+
+    try {
+        let fetchPromises = [fetchFromLocalCache(path, controller.signal)];
+        if (path.startsWith('ar://')) {
+            fetchPromises.push(fetchFromIrysGateway(path, controller.signal));
+            fetchPromises.push(fetchFromArweaveDirect(path, controller.signal));
+        }
+        const finalUrl = await Promise.race(fetchPromises);
+
+        if (controller.signal.aborted) {
+            if(finalUrl && finalUrl.startsWith('blob:')) URL.revokeObjectURL(finalUrl);
+            return;
+        }
+
+        container.dataset.blobUrl = finalUrl;
+        
+        const mimeType = explicitMediaType ? explicitMediaType : guessMediaType(path);
+        
+        renderMediaToDOM(container, finalUrl, mimeType);
+
+    } catch (e) {
+        if (e.name === 'AbortError') return;
+        const errSpan = document.createElement('span');
+        errSpan.className = "text-[8px] font-mono text-red-500 flex items-center justify-center h-full w-full absolute top-0 left-0 bg-black/80 z-20";
+        errSpan.textContent = "CONNECTION SEVERED";
+        container.appendChild(errSpan);
+    }
+}
+
+function renderMediaToDOM(container, finalUrl, mediaType) {
+    while (container.firstChild) {
+        container.removeChild(container.firstChild);
+    }
+    const isVideo = mediaType === 'video';
+    const el = document.createElement(isVideo ? 'video' : 'img');
+    
+    el.src = finalUrl;
+    el.className = 'w-full h-full object-cover p-1 rounded bg-black shadow-[0_0_15px_rgba(0,0,0,0.8)] z-10 relative';
+    
+    if (isVideo) {
+        el.autoplay = true; el.loop = true; el.muted = true; 
+        el.playsInline = true; el.setAttribute('webkit-playsinline', 'true');
+    }
+    
+    el.onerror = () => { 
+        while (container.firstChild) container.removeChild(container.firstChild);
+        const errSpan = document.createElement('span');
+        errSpan.className = "text-[8px] font-mono text-red-500 flex items-center justify-center h-full z-10 relative";
+        errSpan.textContent = "ARTIFACT CORRUPTED";
+        container.appendChild(errSpan);
+    };
+    container.appendChild(el);
+}
+
+async function fetchFromIrysGateway(path, signal) {
+    if (!path || !path.startsWith('ar://')) return Promise.reject(new Error("Invalid Protocol"));
+    const res = await fetch(`https://mainnet.irys.xyz/${path.replace('ar://', '')}`, { signal });
+    if (!res.ok) throw new Error("Irys Failed");
+    const blob = await res.blob();
+    return URL.createObjectURL(blob);
+}
+
+async function fetchFromArweaveDirect(path, signal) {
+    if (!path || !path.startsWith('ar://')) return Promise.reject(new Error("Invalid Protocol"));
+    const res = await fetch(`https://arweave.net/${path.replace('ar://', '')}`, { signal });
+    if (!res.ok) throw new Error("Arweave Direct Failed");
+    const blob = await res.blob();
+    return URL.createObjectURL(blob);
+}
+
+async function fetchFromLocalCache(path, signal) {
+    if (!path) return Promise.reject(new Error("Empty Path"));
+    return fetchWithCacheSovereign(path, signal); 
+}
+
+function updateVideoSlotsUI() {
+    for (let i = 1; i <= 5; i++) {
+        const slot = document.getElementById(`vSlot${i}`);
+        const status = document.getElementById(`vSlotStatus${i}`);
+        if (slot && status) {
+            slot.classList.remove('active');
+            status.textContent = "STAGE FRAMEWORK";
+            status.className = "text-[9px] text-blue-400 font-bold mt-1 block";
+        }
+    }
+}
+
+function handleSlotClick(slotNum) {
+    if (globalSelectedTokenId === null) {
+        showNotification("Sovereign exception: Isolate an archival matrix cell coordinate prior to adjusting vertical geometric orientations.", "error");
+        return;
+    }
+
+    updateVideoSlotsUI();
+    const clickedSlot = document.getElementById(`vSlot${slotNum}`);
+    const clickedStatus = document.getElementById(`vSlotStatus${slotNum}`);
+    if (clickedSlot && clickedStatus) {
+        clickedSlot.classList.add('active');
+        clickedStatus.textContent = "FRAMEWORK INTEGRATED (STREAMING LIVE IN PREVIEW MATRIX)";
+        clickedStatus.className = "text-[9px] text-yellow-500 font-black mt-1 block";
+    }
+
+    const frontContainer = document.getElementById('previewFrontContainer');
+    const card = document.getElementById('sovereignFlipCard');
+    if (card) card.classList.remove('flipped'); 
+
+    const versionNames = [
+        "Framework I: Alpha-State Render (Deep Neural Convergence)",
+        "Framework II: Dark Blue Noir Motion (Silent Displacement Kinetic)",
+        "Framework III: Sovereign Pupillary Rhythm (Ocular Cadence Metrics)",
+        "Framework IV: Kinetic Forensic DNA (Sovereign Manifest)",
+        "Framework V: Minimalist Power Posture (Imposing Autarchic Composure)"
+    ];
+
+    appendLog(`Target matrix cell node #${globalSelectedTokenId} re-aligned into alignment with ${versionNames[slotNum - 1]} portrait geometric space.`, "text-purple-400 font-bold");
+
+    if(frontContainer) {
+        while (frontContainer.firstChild) frontContainer.removeChild(frontContainer.firstChild);
+        
+        const divBox = document.createElement('div');
+        divBox.className = "flex flex-col items-center justify-center p-4 font-mono text-center h-full w-full bg-slate-950 z-10 relative";
+        
+        const span1 = document.createElement('span');
+        span1.className = "text-yellow-500 text-[10px] font-black uppercase animate-pulse";
+        span1.textContent = `✨ RENDERING VERTICAL 9:16 STRUCTURAL FRAMEWORK 0${slotNum}`;
+        
+        const span2 = document.createElement('span');
+        span2.className = "text-[8px] text-slate-300 mt-2 font-bold uppercase";
+        span2.textContent = versionNames[slotNum - 1].split(": ")[1];
+        
+        const p1 = document.createElement('p');
+        p1.className = "text-[6px] text-slate-500 mt-4 px-2 uppercase leading-relaxed";
+        p1.textContent = "Stream coordinates compiled and prepared for immutable execution across the Arweave decentralized ecosystem node path.";
+        
+        divBox.appendChild(span1);
+        divBox.appendChild(span2);
+        divBox.appendChild(p1);
+        
+        frontContainer.appendChild(divBox);
+    }
+}
+
+function applySlotToNova(slotNum) {
+    const uriInput = document.getElementById(`vSlotUri${slotNum}`);
+    if (uriInput && uriInput.value) {
+        const novaVideoUri = document.getElementById('novaVideoUri');
+        if(novaVideoUri) {
+            novaVideoUri.value = uriInput.value;
+            showNotification(`Template Framework 0${slotNum} Applied: Video URI ถูกโอนย้ายไปยัง NOVA ASCENSION เรียบร้อยแล้ว`, "success");
+            appendLog(`Matrix Framework 0${slotNum} applied to NOVA upgrade pipeline.`, "text-blue-400 font-bold");
+        }
+    } else {
+        showNotification("EXCEPTION: กรุณาใส่ลิงก์ Arweave (ar://) หรือ URL ในช่อง Template ก่อนกด SELECT & APPLY", "error");
+    }
+}
+function getImperialRankDetailed(tokenId) {
+    const id = parseInt(tokenId, 10);
+    if (isNaN(id)) return "UNKNOWN ENTITY";
+    if ([1,2,3,4,5,6,7,8,9,10,50,100].includes(id)) return "THE COUNCIL PRIME";
+    if (id >= 11 && id <= 99 && id !== 50) return "The Golden Council";
+    if (id >= 101 && id <= 200) return "The Silver Cypher Council";
+    if (id >= 201 && id <= 332) return "THE RED MACHINE COUNCIL";
+    if (id === 333) return "THE SOVEREIGN NEVER DIE COUNCIL 333 ♠️";
+    return "UNKNOWN ENTITY";
+}
+
+function autoMapMetadata(tokenId) {
+    const properties = [
+        { k: "Transfer Freedom", v: "Absolute 24/7 P2P Access" },
+        { k: "Legal Status", v: "Vietnam DTI Law 2026" },
+        { k: "RANK", v: getImperialRankDetailed(tokenId) },
+        { k: "Integrity", v: "Uncompromised Integrity Protocol" },
+        { k: "Exit Status", v: "Sovereign Support" },
+        { k: "LEGAL PRECEDENT", v: "Falana v. Meta Standard" },
+        { k: "Legal Status Alt", v: "DTI Law Vietnam" }
+    ];
+
+    for (let i = 0; i < 7; i++) {
+        const keyInput = document.getElementById(`propKey${i+1}`);
+        const valInput = document.getElementById(`prop${i+1}`);
+        if (keyInput && valInput) {
+            keyInput.value = properties[i].k;
+            valInput.value = properties[i].v;
+        }
+    }
+}
+
+async function auditTokenFromLedger(tokenId) {
+    resetAdminInputs(); 
+    const mySession = ++currentAuditSession; 
+
+    const activeContract = secureContract || readOnlyContract;
+    if (!activeContract) { appendLog("Interrogating consensus network parameters...", "text-yellow-500"); return; }
+    
+    try {
+        globalSelectedTokenId = tokenId;
+        autoMapMetadata(tokenId);
+        updateVideoSlotsUI();
+        const card = document.getElementById('sovereignFlipCard');
+        if (card) card.classList.remove('flipped');
+
+        // สถาปัตยกรรมใหม่: เชื่อมโยงกับ tbaAddressDisplay และใช้ .value
+        const tbaInputElem = document.getElementById('tbaAddressDisplay');
+        if (tbaInputElem) tbaInputElem.value = "Calculating deterministic ERC-6551 TBA address hash...";
+
+        appendLog(`Extracting structural blueprint record for matrix cell node #${tokenId}...`, "text-purple-400");
+        
+        const mappedNode = await autoMap(tokenId);
+        if (mySession !== currentAuditSession) return; 
+
+        if(!mappedNode) throw new Error("Mapping failure");
+
+        try {
+            const onChainTBA = await activeContract.getTBA(ethers.BigNumber.from(tokenId));
+            if (mySession !== currentAuditSession) return; 
+            // อัปเดตค่ากลับเข้าไปใน Input
+            if (tbaInputElem) tbaInputElem.value = onChainTBA;
+        } catch(tbaErr) {
+            if (tbaInputElem) tbaInputElem.value = "CRITICAL: FAILED TO EXTRACT DETERMINISTIC ADDR PIVOT";
+        }
+
+        currentLoadedMediaData.front = mappedNode.front;
+        currentLoadedMediaData.back = mappedNode.back;
+        currentLoadedMediaData.video = mappedNode.video;
+        
+        loadDeedMetadata(tokenId);
+
+        renderToViewport('previewFrontContainer', currentLoadedMediaData.front, "Obverse aspect currently unassigned. Engage rebirth parameters.");
+        
+        const backContainer = document.getElementById('previewBackContainer');
+        setTimeout(() => {
+            if (mySession !== currentAuditSession) return; 
+            
+            if (mappedNode.back && mappedNode.back.trim() !== "") { 
+                renderToViewport('previewBackContainer', currentLoadedMediaData.back, "Reverse diagnostic data trace is currently null.");
+            } else {
+                if (backContainer) {
+                    while (backContainer.firstChild) backContainer.removeChild(backContainer.firstChild);
+                    const lockSpan = document.createElement('span');
+                    lockSpan.className = "text-[8px] font-mono text-center font-bold tracking-tight text-slate-500 p-1 uppercase w-full h-full flex items-center justify-center z-10 relative";
+                    lockSpan.textContent = "[ REVERSE ELEMENT UNINITIALIZED ]";
+                    backContainer.appendChild(lockSpan);
+                }
+            }
+        }, 300); 
+        
+        const displayData = document.getElementById('activeDeedMetadataDisplay');
+        if(displayData) {
+            const imperialRank = getImperialRank(tokenId);
+            displayData.innerHTML = `CELL NODE ID: ${tokenId} <span class="text-yellow-500 font-bold tracking-widest">[${imperialRank}]</span><br>ACCREDITED ROOT: ${mappedNode.owner.slice(0,6)}...${mappedNode.owner.slice(-4)} // NOVA RATIFICATION: <span class="${mappedNode.isSanctified ? 'text-emerald-400 font-bold' : 'text-slate-500'}">${mappedNode.isSanctified ? 'AFFIRMED' : 'DORMANT'}</span>`;
+        }
+
+        const settleTokenInput = document.getElementById('settleTokenId');
+        if (settleTokenInput) settleTokenInput.value = tokenId;
+
+    } catch (e) { 
+        if (mySession !== currentAuditSession) return; 
+        appendLog(`Matrix cell node #${tokenId} contains no structural allocation details (Void Element).`, "text-yellow-500"); 
+        renderToViewport('previewFrontContainer', "", "Void element data layer uninitialized.");
+        renderToViewport('previewBackContainer', "", "Void element data layer uninitialized.");
+        
+        const metaDisp = document.getElementById('activeDeedMetadataDisplay');
+        if(metaDisp) metaDisp.textContent = `STATION IDLE // MATRIX CELL INDEX ${tokenId} IS EMPTY COLD SPACE`;
+        
+        // กรณี Error ให้แสดงคำว่า DORMANT ในช่อง Input
+        const tbaInputElem = document.getElementById('tbaAddressDisplay');
+        if(tbaInputElem) tbaInputElem.value = "DORMANT";
+    }
+}
+
+function filterSovereignGrid() {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+        const inputEl = document.getElementById('gridSearchInput');
+        if(!inputEl) return;
+        const query = inputEl.value.trim();
+        const targetParsedInt = query !== "" ? parseInt(query, 10) : null;
+        
+        document.querySelectorAll('.matrix-node').forEach(node => {
+            const nodeIdAttr = node.id.replace('node-', '');
+            if (query === "" || nodeIdAttr === query || (targetParsedInt !== null && parseInt(nodeIdAttr, 10) === targetParsedInt)) { 
+                node.style.display = 'flex'; 
+            } else { 
+                node.style.display = 'none'; 
+            }
+        });
+    }, 300);
+}
+
+function setupMatrixGrid() {
+    const grid = document.getElementById('matrixGridContainer');
+    if (!grid) return; 
+    
+    while (grid.firstChild) {
+        grid.removeChild(grid.firstChild);
+    }
+    
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 1; i <= 333; i++) {
+        let rankClass = "border-slate-800";
+        let hasCrown = false;
+
+        if ([1,2,3,4,5,6,7,8,9,10,50,100].includes(i)) {
+            rankClass = "rank-prime";
+            hasCrown = true;
+        } else if (i >= 11 && i <= 100) {
+            rankClass = "rank-gold";
+        } else if (i >= 101 && i <= 200) {
+            rankClass = "rank-silver";
+        } else if (i >= 201 && i <= 332) {
+            rankClass = "rank-red";
+        } else if (i === 333) {
+            rankClass = "rank-imperial";
+            hasCrown = true;
+        }
+
+        const node = document.createElement('div');
+        node.id = `node-${i}`;
+        node.setAttribute('data-token-id', i.toString());
+        node.className = `matrix-node aspect-square bg-slate-950 border rounded flex flex-col items-center justify-center font-mono text-[8px] text-slate-500 cursor-pointer p-1 ${rankClass} hover:bg-slate-800 transition-colors`;
+        
+        const innerDiv = document.createElement('div');
+        innerDiv.className = "flex justify-center w-full items-center leading-none";
+        
+        const numSpan = document.createElement('span');
+        numSpan.textContent = i.toString().padStart(3, '0');
+        innerDiv.appendChild(numSpan);
+
+        if (hasCrown) {
+            const crownSpan = document.createElement('span');
+            crownSpan.className = "text-[6px] font-bold block leading-none ml-1";
+            crownSpan.textContent = "👑";
+            innerDiv.appendChild(crownSpan);
+        }
+
+        node.appendChild(innerDiv);
+        fragment.appendChild(node);
+    }
+    
+    grid.appendChild(fragment);
+
+    grid.addEventListener('click', (e) => {
+        const targetNode = e.target.closest('.matrix-node');
+        if (targetNode) {
+            const tokenId = parseInt(targetNode.getAttribute('data-token-id'), 10);
+            auditTokenFromLedger(tokenId);
+            
+            const stationLabel = document.getElementById('targetBridgeFieldLabel');
+            if (stationLabel) stationLabel.textContent = `TARGET ASPECT: NODE CORNER #${tokenId}`;
+        }
+    });
+    
+    const searchInput = document.getElementById('gridSearchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', filterSovereignGrid);
+    }
+}
+
+const LOG_MAX_ROWS = 100;
+let _logScrollQueued = false;
+
+function appendLog(msg, colorClass = 'text-slate-400') {
+    const box = document.getElementById('systemLogBox');
+    if (!box) return;
+    const timeStr = new Date().toUTCString();
+
+    const logEntry = document.createElement('div');
+    logEntry.className = colorClass + " mt-1 break-words";
+    logEntry.textContent = `[${timeStr}] > NEXUS: ${msg}`;
+
+    box.appendChild(logEntry);
+
+    // Batch-trim overflow in a single pass instead of repeated reflow-inducing reads,
+    // minimizing layout thrash / DOM repaints when the log is saturated.
+    const overflow = box.children.length - LOG_MAX_ROWS;
+    if (overflow > 0) {
+        const range = document.createRange();
+        range.setStartBefore(box.firstChild);
+        range.setEndAfter(box.children[overflow - 1]);
+        range.deleteContents();
+    }
+
+    // Coalesce scroll updates into one frame to avoid forced synchronous layout.
+    if (!_logScrollQueued) {
+        _logScrollQueued = true;
+        requestAnimationFrame(() => {
+            box.scrollTop = box.scrollHeight;
+            _logScrollQueued = false;
+        });
+    }
+}
+
+function switchStation(station) {
+    const tabFront = document.getElementById("tabFront");
+    const tabBack = document.getElementById("tabBack");
+    const stationFront = document.getElementById("stationFront");
+    const stationBack = document.getElementById("stationBack");
+
+    // Guard: if any node is absent, abort cleanly rather than throwing a runtime error.
+    if (!tabFront || !tabBack || !stationFront || !stationBack) {
+        console.warn('[v0] switchStation: required station elements not found.');
+        return;
+    }
+
+    const isFront = station === 'front';
+    tabFront.classList.toggle("active", isFront);
+    tabBack.classList.toggle("active", !isFront);
+    stationFront.classList.toggle("hidden", !isFront);
+    stationBack.classList.toggle("hidden", isFront);
+
+    // ARIA: expose active deck state for assistive tech and keyboard users.
+    tabFront.setAttribute("aria-selected", String(isFront));
+    tabBack.setAttribute("aria-selected", String(!isFront));
+}
+
+function onTypeToggle(station) {
+    const typeEl = document.querySelector(`input[name="${station}Type"]:checked`);
+    if (!typeEl) {
+        console.warn(`[v0] onTypeToggle: no checked input for "${station}Type".`);
+        return;
+    }
+    const type = typeEl.value;
+    const isVideo = type === 'video';
+    const label = document.getElementById(`${station}TypeLabel`);
+    const target = document.getElementById(`${station}MapTarget`);
+
+    if (label) {
+        label.textContent = type.toUpperCase();
+        label.className = isVideo ? "text-rose-500 font-bold" : "text-amber-500 font-bold";
+    }
+    if (target) {
+        target.textContent = isVideo ? "animation_url / videoURI" : "image";
+    }
+}
+
+function revealApp() {
+    document.body.classList.add('app-ready');
+}
+
+// Reveal as soon as the DOM is parsed so the dark shell paints instantly and
+// the page never stays hidden even if a CDN (ethers/Irys) is slow or blocked.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', revealApp, { once: true });
+} else {
+    revealApp();
+}
+
+window.onload = function() {
+    revealApp(); // safety net
+    // Each bootstrap step is isolated so a single failure cannot block the others.
+    try { setupMatrixGrid(); } catch (e) { console.error('[v0] setupMatrixGrid failed:', e); }
+    try { loadArchitectGateways(); } catch (e) { console.error('[v0] loadArchitectGateways failed:', e); }
+    try { initReadOnlyRPC(); } catch (e) { console.error('[v0] initReadOnlyRPC failed:', e); }
+};
+</script>
+</body>
+</html>
