@@ -1,0 +1,24 @@
+{
+  "name": "the-imperial-sovereign-deed",
+  "version": "1.0.0",
+  "description": "Imperial Sovereign Architecture - Production Mainnet",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "serve": "npx serve ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s79069497-create/THE-IMPERIAL-SOVEREIGN-DEED-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/s79069497-create/THE-IMPERIAL-SOVEREIGN-DEED-/issues"
+  },
+  "homepage": "https://github.com/s79069497-create/THE-IMPERIAL-SOVEREIGN-DEED-#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
